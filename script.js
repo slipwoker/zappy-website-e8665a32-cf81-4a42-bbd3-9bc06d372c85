@@ -1285,101 +1285,209 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:44d1114ac8e2 */
 
-/* ZAPPY_CUSTOM_JS_START:aebbbfa0760c */
+/* ZAPPY_CUSTOM_JS_START:35a5c60c2e06 */
 (function () {
   function __zappyCustomInit() {
     try {
 (function () {
-  // English-only spelling fix for the doctor's surname. Runs ONLY when
-  // html[lang] starts with "en" (i.e. /en path or lang=en preview), after the
-  // i18n loader injects the English strings. Never touches Hebrew, emails,
-  // links, form values, or layout.
+  // Guard: run exactly once, and only on English (/en) pages.
+  if (window.__enLifeInsideFixerActive) return;
 
-  // Explicit list of plausible misspellings of "Charach". Whole-word match.
-  var VARIANTS = /\b(harchak|charchak|harhak|charak|harakh|charchakh|charakh|harack|harach|harek|harekh|charech|charekh|charakh|harkh?|harcham|har[’']ech|har[’']el)\b/gi;
+  function isEnPage() {
+    var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    var path = (window.location.pathname || '/').toLowerCase();
+    var q = '';
+    try { q = ((new URLSearchParams(window.location.search)).get('lang') || '').toLowerCase(); } catch (e) {}
+    return lang === 'en' || /(^|\/)en(\/|$)/.test(path) || q === 'en';
+  }
+  if (!isEnPage()) return;
+  window.__enLifeInsideFixerActive = true;
 
-  function fixString(s) {
-    if (typeof s !== 'string' || !s) return s;
-    if (s.indexOf('@') !== -1 || /^https?:\/\//i.test(s)) return s; // email/URL untouched
-    return s.replace(VARIANTS, 'Charach');
+  var running = false;
+
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  // ---- Surname normalization (order: longest first; result is always "Charach") ----
+  var SURNAME_VARIANTS = [
+    'Harchak', 'Harhak', 'Charak',
+    'Har\u2019ech', 'Har\u2019el',      // curly apostrophe
+    "Har'ech", "Har'el",              // straight apostrophe
+    'Harek', 'Harak', 'Hark'
+  ];
+  function fixSurname(str) {
+    if (typeof str !== 'string') return str;
+    var out = str;
+    for (var i = 0; i < SURNAME_VARIANTS.length; i++) {
+      var v = SURNAME_VARIANTS[i];
+      if (out.indexOf(v) !== -1) out = out.split(v).join('Charach');
+    }
+    return out;
   }
 
-  function isEnglish() {
+  // ---- Hebrew phrase translations ----
+  var PHRASES = [
+    { from: 'רופא בכיר ומנהל מרפאת מוח העובר', to: 'Senior Physician and Director of the Fetal Brain Clinic' },
+    { from: 'לאישור קיום הריון במיקום תקין, קביעת גיל ההריון והדגמת דופק עוברי', to: 'To confirm that the pregnancy is in the uterus, estimate gestational age and check for a fetal heartbeat.' },
+    { from: 'לאיתור סיכון להפרעות כרומוזומליות', to: 'To assess the risk of chromosomal abnormalities.' },
+    { from: 'הערכה אנטומית ראשונה', to: 'Initial fetal anatomy assessment at 13–17 weeks.' },
+    { from: 'הערכה אנטומית מפורטת', to: 'Detailed fetal anatomy assessment at 21–24 weeks.' },
+    { from: 'מעקב גדילה והתפתחות', to: 'Assessment of fetal growth, amniotic fluid volume and placental function, and a check for findings that may appear later in pregnancy, including in the brain, kidneys and skeleton.' },
+    { from: '5.0 מתוך 5', to: '5.0 out of 5' }
+  ];
+
+  function regexFromHeb(heb) {
+    var n = heb.replace(/[\u200e\u200f]/g, '').trim();
+    var flex = esc(n).replace(/ /g, '[ \\u00A0\\u200e\\u200f]+');
+    return new RegExp(flex, 'g');
+  }
+
+  function translateHeb(str) {
+    if (typeof str !== 'string' || !/[א-ת]/.test(str)) return str;
+    var out = str;
+    for (var i = 0; i < PHRASES.length; i++) {
+      var p = PHRASES[i];
+      var re = regexFromHeb(p.from);
+      if (re.test(out)) { re.lastIndex = 0; out = out.replace(re, p.to); }
+    }
+    return out;
+  }
+
+  // ---- Appointment link text (tel / whatsapp) ----
+  var LINK_PHRASES = [
+    { from: 'לתיאום תור בוואטסאפ', to: 'Book an appointment on WhatsApp' },
+    { from: 'לתיאום בוואטסאפ', to: 'Book via WhatsApp' },
+    { from: 'לתיאום בטלפון', to: 'Book by phone' },
+    { from: 'לתיאום תור', to: 'Book an appointment' },
+    { from: 'קבעו תור עכשיו', to: 'Book now' },
+    { from: 'לתיאום בדיקה', to: 'Book an exam' }
+  ];
+  function translateLinkText(str) {
+    var out = str;
+    LINK_PHRASES.forEach(function (p) {
+      out = out.split(p.from).join(p.to);
+    });
+    return out;
+  }
+
+  function setTitle() {
+    var title = document.querySelector('title');
+    if (!title) return;
+    // Every /en page gets the corrected (and surname-fixed) title; home page overrides.
+    var home = /^\/en(\/|$)/.test((window.location.pathname || '/').toLowerCase());
+    var desired = home
+      ? 'Dr. Ron Charach | Private Fetal Anatomy Scans in Ra\u2019anana \u2013 Life Inside'
+      : fixSurname(title.textContent || title.innerText || '');
+    if (desired && title.textContent !== desired) {
+      try { title.textContent = desired; } catch (e) { title.innerHTML = desired; }
+    }
+    document.title = desired;
+  }
+
+  function processDoc() {
+    if (running) return;
+    running = true;
     try {
-      var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-      return lang === 'en' || lang.indexOf('en') === 0;
-    } catch (e) { return false; }
-  }
+      setTitle();
 
-  function processTextNode(node) {
-    if (node.nodeType !== 3) return;
-    var p = node.parentElement;
-    if (!p) return;
-    var tag = p.tagName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' ||
-        tag === 'INPUT' || tag === 'SELECT' || tag === 'OPTION') return;
-    if (p.isContentEditable) return;
-    var fixed = fixString(node.nodeValue);
-    if (fixed !== node.nodeValue) node.nodeValue = fixed;
-  }
+      // 1) All visible text nodes
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var v = node.nodeValue;
+        if (!v) continue;
+        var parent = node.parentElement;
+        // Never touch form controls / script / style
+        if (parent && /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|BUTTON)$/.test(parent.tagName)) continue;
+        var n1 = fixSurname(v);
+        var n2 = translateHeb(n1);
+        if (n2 !== v) node.nodeValue = n2;
+      }
 
-  function processElement(el) {
-    var attrs = ['alt', 'title', 'aria-label', 'aria-description', 'placeholder'];
-    for (var i = 0; i < attrs.length; i++) {
-      var a = attrs[i];
-      var v = el.getAttribute(a);
-      if (!v) continue;
-      var f = fixString(v);
-      if (f !== v) el.setAttribute(a, f);
+      // 2) Attribute-based text (aria-label, alt, title) — skip form fields
+      document.querySelectorAll('*').forEach(function (el) {
+        if (/^(INPUT|TEXTAREA|SELECT|OPTION|BUTTON|FORM)$/.test(el.tagName)) return;
+        ['aria-label', 'alt', 'title'].forEach(function (attr) {
+          var val = el.getAttribute(attr);
+          if (!val) return;
+          var out = translateHeb(fixSurname(val));
+          if (out !== val) el.setAttribute(attr, out);
+        });
+      });
+
+      // 3) Phone / WhatsApp links: translate visible Hebrew text, keep href + number
+      document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp"]').forEach(function (a) {
+        var txt = a.textContent || '';
+        if (!/[א-ת]/.test(txt)) return;
+        var fixed = translateLinkText(fixSurname(txt));
+        // preserve an existing phone number if present in the label
+        var num = txt.match(/[\d][\d\-+ ]{5,}/);
+        if (num && fixed.indexOf(num[0]) === -1) fixed += ' ' + num[0];
+        // only rewrite the link's own text, not nested children with links
+        a.childNodes.forEach(function (cn) {
+          if (cn.nodeType === 3) cn.nodeValue = '';
+        });
+        if (a.children.length === 0) {
+          a.textContent = fixed;
+        } else {
+          var last = a.lastChild;
+          if (last && last.nodeType === 3) last.nodeValue = fixed;
+          else a.appendChild(document.createTextNode(fixed));
+        }
+      });
+
+      // 4) Footer "Clinic services" anchor -> /en#zappy-section-1 (services anchor exception)
+      var footer = document.querySelector('.site-footer, footer');
+      if (footer) {
+        footer.querySelectorAll('a[href*="#zappy"], a[href*="zappy-section"]').forEach(function (a) {
+          var t = (a.textContent || '').trim();
+          if (/שירותי המרפאה|Clinic ?Services|Services|Our Services/i.test(t)) {
+            a.setAttribute('href', '/en#zappy-section-1');
+          }
+        });
+        // fallback: any footer link whose data-i18n is the services key
+        footer.querySelectorAll('a[data-i18n="home_link_89"]').forEach(function (a) {
+          a.setAttribute('href', '/en#zappy-section-1');
+        });
+      }
+    } finally {
+      running = false;
     }
-    if (el.tagName === 'META') {
-      var c = el.getAttribute('content');
-      if (c) { var fc = fixString(c); if (fc !== c) el.setAttribute('content', fc); }
+  }
+
+  var debounceTimer = null;
+  function schedule() {
+    if (running) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(processDoc, 0);
+  }
+
+  function start() {
+    // Initial + delayed passes to catch late i18n
+    processDoc();
+    setTimeout(processDoc, 0);
+    setTimeout(processDoc, 250);
+    setTimeout(processDoc, 800);
+    setTimeout(processDoc, 2000);
+
+    // MutationObserver for late i18n text/title/attribute changes (idempotent + guarded)
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(function () {
+        schedule();
+      });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
+      var titleEl = document.querySelector('title');
+      if (titleEl) mo.observe(titleEl, { childList: true, characterData: true, subtree: true });
+      // Observe <head> too so a replaced <title> is caught.
+      if (document.head) mo.observe(document.head, { childList: true, subtree: true });
+      window.__enLifeInsideObserver = mo;
     }
   }
 
-  function walk(root) {
-    if (!isEnglish() || !root) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = walker.nextNode())) processTextNode(n);
-    var els = root.querySelectorAll
-      ? root.querySelectorAll('[alt],[title],[aria-label],[aria-description],[placeholder],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"]')
-      : [];
-    for (var i = 0; i < els.length; i++) processElement(els[i]);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
-
-  function fixTitle() {
-    if (!isEnglish()) return;
-    var t = document.title;
-    var f = fixString(t);
-    if (f !== t) document.title = f;
-  }
-
-  function run() {
-    if (!isEnglish()) return;
-    walk(document.body);
-    walk(document.head);
-    fixTitle();
-  }
-
-  [0, 400, 1000, 2200].forEach(function (d) { setTimeout(run, d); });
-
-  var observer = new MutationObserver(function () { run(); });
-  function observe() {
-    if (!document.body) return;
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
-  }
-  if (document.body) observe();
-  else document.addEventListener('DOMContentLoaded', observe);
-
-  try {
-    if (window.zappyI18n && typeof window.zappyI18n.onLanguageChange === 'function') {
-      window.zappyI18n.onLanguageChange(function () { run(); });
-    }
-  } catch (e) {}
 })();
     } catch (e) {
       if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
@@ -1391,7 +1499,7 @@ window.onload = function() {
     __zappyCustomInit();
   }
 })();
-/* ZAPPY_CUSTOM_JS_END:aebbbfa0760c */
+/* ZAPPY_CUSTOM_JS_END:35a5c60c2e06 */
 
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
