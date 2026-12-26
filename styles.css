@@ -15690,6 +15690,79 @@ nav.navbar #navMenu,
   background-color: var(--text-color, var(--text, var(--text-dark, var(--text-color, var(--text, var(--text-dark, #3D2B24)))))) !important;
 }
 }
+
+@media (max-width: 768px) {
+nav.navbar ul.nav-menu li.mobile-lang-menu {
+  display: none !important;
+}
+
+nav.navbar ul.nav-menu li ul.sub-menu:not(.mobile-expanded) {
+  display: none !important;
+  visibility: hidden !important;
+  overflow: hidden !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}nav.navbar ul.nav-menu .sub-menu.mobile-expanded{display: block !important;position: static !important;visibility: visible !important;height: auto !important;max-height: none !important;overflow: visible !important;clip: auto !important;box-sizing: border-box !important;width: 100% !important;background: #30221e !important;padding: 0 !important;border: 0 !important;opacity: 1 !important;transform: none !important;pointer-events: auto !important;}html[dir="rtl"] nav.navbar ul.nav-menu .sub-menu.mobile-expanded{direction: rtl !important;}
+
+nav.navbar ul.nav-menu .sub-menu.mobile-expanded li {
+  box-sizing: border-box !important;
+}
+
+nav.navbar ul.nav-menu .sub-menu.mobile-expanded li a,
+  nav.navbar ul.nav-menu .sub-menu.mobile-expanded li .menu-group-title {
+  box-sizing: border-box !important;
+  padding: 0 40px 0 16px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  white-space: normal !important;
+}
+
+nav.navbar ul.nav-menu .sub-menu.mobile-expanded li a[href^="/"] {
+  display: block !important;
+}
+}
+
+@media (max-width:768px) {
+:is(#liNavOverride,nav.navbar) ul.nav-menu.active li.mobile-lang-menu,:is(#liNavOverride,nav.navbar) ul.nav-menu li.mobile-lang-menu * {
+  display: none!important;
+  visibility: hidden!important;
+  height: 0!important;
+  overflow: hidden!important;
+  pointer-events: none!important;
+}
+
+:is(#liNavOverride,nav.navbar) ul.nav-menu.active li ul.sub-menu:not(.mobile-expanded),:is(#liNavOverride,nav.navbar) ul.nav-menu.active li ul.sub-menu:not(.mobile-expanded) * {
+  display: none!important;
+  visibility: hidden!important;
+  overflow: hidden!important;
+  pointer-events: none!important;
+}
+
+:is(#liNavOverride,nav.navbar) ul.nav-menu.active li ul.sub-menu.mobile-expanded {
+  position: static!important;
+  display: block!important;
+  overflow: visible!important;
+  visibility: visible!important;
+  max-height: none!important;
+  background: #30221e!important;
+  box-sizing: border-box!important;
+  width: 100%!important;
+  padding: 4px 0!important;
+  margin: 0!important;
+}
+
+:is(#liNavOverride,nav.navbar) ul.nav-menu.active li ul.sub-menu.mobile-expanded li a {
+  display: flex!important;
+  align-items: center!important;
+  padding: 8px 24px!important;
+  min-height: 44px!important;
+  box-sizing: border-box!important;
+  white-space: normal!important;
+  line-height: 1.4!important;
+}
+}
 /* mobile-submenu-overflow-fix */
 @media (max-width: 768px) {
   .navbar .sub-menu.mobile-expanded,
