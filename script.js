@@ -1501,6 +1501,296 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:35a5c60c2e06 */
 
+/* ZAPPY_CUSTOM_JS_START:31909f1aa39a */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  if (window.__zappyEnTranslationFix) return;
+  window.__zappyEnTranslationFix = true;
+
+  var BLOCKED_CONTEXTS = ['.footer-social', '.whatsapp-float', 'script', 'style'];
+
+  // Ordered text replacements (case-insensitive). Order matters: run more
+  // specific / longer phrases first so they aren't partially rewritten by a
+  // broader rule. All non-regressive (each source fragment maps to a
+  // distinct, terminologically-correct target).
+  var regexRules = [
+    // Only 'the review' string on the preliminary-review page means 'the scan'.
+    { pathTest: /\/preliminary-review/i,
+      find: /\bthe review\b/gi, replace: 'the scan' },
+
+    { find: /\bpreliminary systems reviews?\b/gi, replace: 'early anatomy scans' },
+    { find: /\bpreliminary systems review\b/gi, replace: 'early anatomy scan' },
+    { find: /\bpreliminary review(s)?\b/gi, replace: 'early anatomy scan' },
+    { find: /\bearly scan(s)?\b/gi, replace: 'early anatomy scan' },
+
+    { find: /\blate systems review(s)?\b/gi, replace: 'second-trimester anatomy scan' },
+    { find: /\blate(r)? review(s)?\b/gi, replace: 'second-trimester anatomy scan' },
+    { find: /\blate scan(s)?\b/gi, replace: 'second-trimester anatomy scan' },
+    { find: /\blate anatomy scan(s)?\b/gi, replace: 'second-trimester anatomy scan' },
+
+    { find: /\bthird trimester review(s)?\b/gi, replace: 'third-trimester scan' },
+
+    { find: /\btargeted review(s)?\b/gi, replace: 'Targeted Ultrasound Scan' },
+
+    { find: /\bsystems screening\b/gi, replace: 'fetal anatomy scan' },
+    { find: /\bsystem reviews?\b/gi, replace: 'fetal anatomy scan' },
+    { find: /\bsystem survey(s)?\b/gi, replace: 'fetal anatomy scan' },
+
+    { find: /\bfirst pregnancy heartbeat check(s)?\b/gi, replace: 'Early Pregnancy Ultrasound' },
+    { find: /\bfetal heart rate test(s)?\b/gi, replace: 'Early Pregnancy Ultrasound' },
+
+    { find: /\bgenetic chip test(ing)?\b/gi, replace: 'chromosomal microarray testing' },
+
+    { find: /\bnift testing\b/gi, replace: 'NIPT' },
+
+    { find: /\bexome or\b/gi, replace: 'exome sequencing or' }
+  ];
+
+  // Remaining Hebrew labels on /en/targeted-review (exact text of the brain tab).
+  var exactRules = [
+    { pathTest: /\/targeted-review/i, from: 'חשד לדימום מוחי', to: 'Suspected intracranial hemorrhage' },
+    { pathTest: /\/targeted-review/i, from: 'חשד לזיהום עם מעורבות מוחית', to: 'Suspected infection involving the fetal brain' },
+    { pathTest: /\/targeted-review/i, from: 'הרחבת חדרי מוח', to: 'Ventriculomegaly' },
+    { pathTest: /\/targeted-review/i, from: 'דימומים במוח העובר', to: 'Fetal intracranial hemorrhage' },
+    { pathTest: /\/targeted-review/i, from: 'הפרעות התפתחות בגומה האחורית', to: 'Posterior fossa anomalies' },
+    { pathTest: /\/targeted-review/i, from: 'ציסטות מוחיות', to: 'Brain cysts' },
+    { pathTest: /\/targeted-review/i, from: 'הפרעות במבנה הקורפוס קלוזום', to: 'Corpus callosum anomalies' }
+  ];
+
+  function isEnglishPath() {
+    try {
+      var p = window.location.pathname || '/';
+      if (/^\/api\/website\/preview/i.test(p)) {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        return q ? String(q).toLowerCase() === 'en' : false;
+      }
+      return /^\/en(?:\/|$)/i.test(p);
+    } catch (e) { return false; }
+  }
+
+  function isBlocked(el) {
+    for (var i = 0; i < BLOCKED_CONTEXTS.length; i++) {
+      if (el.closest && el.closest(BLOCKED_CONTEXTS[i])) return true;
+    }
+    return false;
+  }
+
+  // Case-insensitive replacement that preserves the original text's casing.
+  function replacePreservingCase(text, findRe, replacement) {
+    return text.replace(findRe, function (match) {
+      var lower = replacement.toLowerCase(), upper = replacement.toUpperCase();
+      if (match === match.toUpperCase()) return upper;
+      if (match === match.toLowerCase()) return lower;
+      if (match[0] === match[0].toUpperCase() && match.slice(1) === match.slice(1).toLowerCase()) {
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+      return lower;
+    });
+  }
+
+  function applyRegexRules(s) {
+    for (var i = 0; i < regexRules.length; i++) {
+      var r = regexRules[i];
+      if (r.pathTest && !r.pathTest.test(window.location.pathname)) continue;
+      s = replacePreservingCase(s, r.find, r.replace);
+    }
+    return s;
+  }
+
+  function applyExactRules(s) {
+    for (var i = 0; i < exactRules.length; i++) {
+      var r = exactRules[i];
+      if (r.pathTest && !r.pathTest.test(window.location.pathname)) continue;
+      var idx = s.indexOf(r.from);
+      while (idx !== -1) {
+        s = s.slice(0, idx) + r.to + s.slice(idx + r.from.length);
+        idx = s.indexOf(r.from, idx + r.to.length);
+      }
+    }
+    return s;
+  }
+
+  function rewriteValue(val) {
+    if (typeof val !== 'string') return val;
+    return applyExactRules(applyRegexRules(val));
+  }
+
+  function processTextNode(node, seen) {
+    if (isBlocked(node.parentNode)) return;
+    var orig = node.nodeValue;
+    if (!orig || !orig.trim()) return;
+    var next = rewriteValue(orig);
+    if (next !== orig) {
+      var key = (node.parentNode && node.parentNode.getAttribute) ? node.parentNode.getAttribute('data-i18n') : null;
+      if (key && seen[key]) return; // preserve a fixed element's current (already-corrected) copy
+      node.nodeValue = next;
+      if (key) seen[key] = true;
+    }
+  }
+
+  function scrubTextNodes(root) {
+    var seen = {};
+    // Skip script/style; walk the tree and touch text nodes + the document title.
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var tag = n.parentNode && n.parentNode.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while ((node = walker.nextNode())) {
+      processTextNode(node, seen);
+    }
+    // Document title (includes ", no meta descriptions / reviewer wording")
+    var t = document.querySelector('title');
+    if (t) {
+      var nt = rewriteValue(t.textContent);
+      if (nt !== t.textContent) t.textContent = nt;
+    }
+  }
+
+  function scrubAttributes(root) {
+    var nodes = root.querySelectorAll('[alt],[aria-label],[title],[content]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (isBlocked(el)) continue;
+      ['alt', 'aria-label', 'title', 'content'].forEach(function (attr) {
+        if (el.hasAttribute(attr)) {
+          var v = rewriteValue(el.getAttribute(attr));
+          if (v !== el.getAttribute(attr)) el.setAttribute(attr, v);
+        }
+      });
+    }
+    // meta description (og/general) + twitter description
+    var metas = root.querySelectorAll('meta');
+    for (var m = 0; m < metas.length; m++) {
+      var meta = metas[m];
+      var n = (meta.getAttribute('name') || meta.getAttribute('property') || '').toLowerCase();
+      if (n === 'description' || n === 'og:description' || n === 'twitter:description') {
+        var c = meta.getAttribute('content');
+        if (c) {
+          var nc = rewriteValue(c);
+          if (nc !== c) meta.setAttribute('content', nc);
+        }
+      }
+    }
+  }
+
+  function run() {
+    if (!isEnglishPath()) return;
+    scrubTextNodes(document.body || document);
+    scrubAttributes(document);
+  }
+
+  function schedule(beforeReady) {
+    try {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+      } else {
+        run();
+      }
+    } catch (e) {}
+  }
+
+  schedule();
+
+  var attempts = 0;
+  var maxAttempts = 10;
+  var iv = setInterval(function () {
+    attempts++;
+    if (attempts > maxAttempts) { clearInterval(iv); return; }
+    if (isEnglishPath()) {
+      run();
+      if (attempts >= 3) clearInterval(iv);
+    }
+  }, 500);
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:31909f1aa39a */
+
+/* ZAPPY_CUSTOM_JS_START:4f0af8a3c6e4 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  // Globally & permanently disable Google ad personalization for ALL languages,
+  // including users who accept cookies. Idempotent, no polling, no loop, does NOT
+  // touch dataLayer, network, forms, tracking tags (li_*), styles, or site text.
+  if (window.__zappyAdPersonalizationLocked) return;
+  window.__zappyAdPersonalizationLocked = true;
+
+  var hadGtag = typeof window.gtag === 'function';
+
+  // 1) Disable ad personalization SIGNALS before any Google tag can process them
+  //    (wherever the vendor supports allow_ad_personalization_signals).
+  if (hadGtag) {
+    try { window.gtag('set', 'allow_ad_personalization_signals', false); } catch (e) {}
+  }
+
+  // 2) Assert a current consent state that denies ad personalization ONLY.
+  //    We deliberately set ad_personalization alone so ad_storage,
+  //    analytics_storage and ad_user_data follow the CMP's own flow unchanged,
+  //    and we never GRANT anything.
+  if (hadGtag) {
+    try {
+      window.gtag('consent', 'update', { ad_personalization: 'denied' });
+    } catch (e) {}
+  }
+
+  // 3) Harden: wrap gtag so that NO future consent default/update, config, or set
+  //    call can grant ad_personalization or re-enable personalization signals.
+  if (hadGtag) {
+    var original = window.gtag;
+    var hardened = function () {
+      var args = Array.prototype.slice.call(arguments);
+      var cmd = args[0];
+      try {
+        if (cmd === 'consent') {
+          var obj = args[2];
+          if (obj && typeof obj === 'object') {
+            obj.ad_personalization = 'denied';
+          }
+        } else if (cmd === 'config') {
+          var cfg = args[2];
+          if (cfg && typeof cfg === 'object') {
+            cfg.allow_ad_personalization_signals = false;
+          }
+        } else if (cmd === 'set') {
+          if (args[1] === 'allow_ad_personalization_signals') {
+            args[2] = false;
+          }
+        }
+      } catch (e) {}
+      return original.apply(this, args);
+    };
+    window.gtag = hardened;
+  }
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:4f0af8a3c6e4 */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
