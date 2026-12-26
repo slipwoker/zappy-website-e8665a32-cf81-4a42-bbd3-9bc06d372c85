@@ -567,6 +567,172 @@ window.onload = function() {
   } catch (e) {}
 })();
 
+/* ZAPPY_CUSTOM_JS_START:4fe24c827ae0 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  if (window.__liClickEventsBound) { return; }
+  function push(eventName) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName });
+  }
+  function bindPhone(anchor) {
+    if (!anchor || anchor.__liPhoneBound) { return; }
+    anchor.__liPhoneBound = true;
+    anchor.addEventListener('click', function () {
+      push('li_phone_click');
+    });
+  }
+  function bindWhatsApp(anchor) {
+    if (!anchor || anchor.__liWaBound) { return; }
+    anchor.__liWaBound = true;
+    anchor.addEventListener('click', function () {
+      push('li_whatsapp_click');
+    });
+  }
+  function bindAll() {
+    document.querySelectorAll('a[href], .phone-header-btn').forEach(function (el) {
+      var href = (el.getAttribute('href') || '').toLowerCase();
+      if (href.indexOf('tel:') === 0) { bindPhone(el); }
+      else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) { bindWhatsApp(el); }
+    });
+    // phone header button (button element, no href)
+    document.querySelectorAll('.phone-header-btn').forEach(function (btn) {
+      if (!btn.__liPhoneBound) {
+        btn.__liPhoneBound = true;
+        btn.addEventListener('click', function () {
+          push('li_phone_click');
+        });
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+  window.__liClickEventsBound = true;
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:4fe24c827ae0 */
+
+/* ZAPPY_CUSTOM_JS_START:bfa05000d189 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function() {
+  // li_contact_success dataLayer dispatcher for /contact
+  // Fires once per NEW verified success message (role=alert + success text),
+  // using a MutationObserver. Does NOT fire on submit/error/click/pre-submit.
+  window.dataLayer = window.dataLayer || [];
+
+  var SUCCESS_TEXT = 'ההודעה שלך נשלחה בהצלחה';
+  var FIRED = false; // de-dup: a fresh "session" success only fires once per message instance
+
+  function fireSuccess() {
+    if (FIRED) return;
+    FIRED = true;
+    window.dataLayer.push({ event: 'li_contact_success' });
+  }
+
+  function isSuccessNode(node) {
+    if (!node || node.nodeType !== 1) return false;
+    // Must be an element with role="alert" and the success text
+    var role = node.getAttribute ? node.getAttribute('role') : null;
+    if (role !== 'alert') return false;
+    var text = (node.textContent || '').trim();
+    return text.indexOf(SUCCESS_TEXT) !== -1;
+  }
+
+  function checkAndFire(node) {
+    if (isSuccessNode(node)) {
+      fireSuccess();
+      return true;
+    }
+    // The alert might wrap the text in children; check descendants too
+    var matches = node.querySelectorAll ? node.querySelectorAll('[role="alert"]') : [];
+    for (var i = 0; i < matches.length; i++) {
+      if (isSuccessNode(matches[i])) {
+        fireSuccess();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // Also scan any newly-added text nodes' parents for role=alert ancestor
+  function handler(mutations) {
+    if (FIRED) return;
+    for (var i = 0; i < mutations.length; i++) {
+      var m = mutations[i];
+      if (m.type === 'childList') {
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var node = m.addedNodes[j];
+          if (checkAndFire(node)) return;
+          // check if the added node itself sits inside a role=alert container
+          if (node.nodeType === 1) {
+            var alertAncestor = node.closest ? node.closest('[role="alert"]') : null;
+            if (alertAncestor && isSuccessNode(alertAncestor)) {
+              fireSuccess();
+              return;
+            }
+          }
+        }
+      } else if (m.type === 'attributes' && m.attributeName === 'role') {
+        if (checkAndFire(m.target)) return;
+      }
+    }
+  }
+
+  function start() {
+    var formSection = document.getElementById('contact-form-section');
+    var observer = new MutationObserver(handler);
+    var opts = { childList: true, subtree: true, attributes: true, attributeFilter: ['role'] };
+
+    if (formSection) {
+      observer.observe(formSection, opts);
+    }
+    // Observe document body as fallback (alert may be appended outside the section)
+    observer.observe(document.body, opts);
+
+    // Initial scan in case alert already present on load
+    var existing = document.querySelectorAll('[role="alert"]');
+    for (var k = 0; k < existing.length; k++) {
+      if (isSuccessNode(existing[k])) {
+        fireSuccess();
+        break;
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:bfa05000d189 */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
