@@ -70,8 +70,8 @@ Information about WCAG compliance and accessibility features.
 - Content-Type: application/json
 - Fields:
   - `name` (text, required)
-  - `email` (email, required)
-  - `phone` (tel)
+  - `email` (email)
+  - `phone` (tel, required)
   - `message` (textarea)
   - `privacy_consent` (checkbox, required)
 

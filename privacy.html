@@ -1218,8 +1218,7 @@
       }
     </style>
     <!-- Iconify for cross-platform flag icons -->
-    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script><style id="zappy-multilang-css">
-/* ============================================
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script><style id="zappy-multilang-css">/* ============================================
    DIRECTION OVERRIDE STYLES
    Only set direction property, NOT text-align
    This preserves centered elements
@@ -1335,6 +1334,7 @@ html[dir="ltr"] [class*="solution-text"] {
   direction: ltr !important;
   text-align: left !important;
 }
+
 /* ZAPPY-LTR-TEXTALIGN-OVERRIDES:END */
 
 /* Base direction for RTL */
@@ -1364,7 +1364,6 @@ html[dir="rtl"] .privacy-content li {
   direction: rtl !important;
   text-align: right !important;
 }
-
 
 /* ============================================
    V2 NAVIGATION FIX
@@ -1551,22 +1550,24 @@ html[dir="ltr"] .nav-brand {
 html[dir="ltr"] .nav-search-box {
   direction: ltr !important;
 }
+
 html[dir="ltr"] .nav-search-btn {
   position: absolute !important;
   left: auto !important;
   right: 4px !important;
 }
+
 html[dir="ltr"] .nav-search-input {
   direction: ltr !important;
   text-align: left !important;
   padding-left: 14px !important;
   padding-right: 40px !important;
 }
+
 html[dir="ltr"] .nav-search-results {
   left: 0 !important;
   right: auto !important;
 }
-
 
 /* Language Switcher Container - Fixed Position */
 .zappy-lang-switcher-container {
@@ -1688,7 +1689,7 @@ div.lang-switcher > div.lang-switcher-dropdown[style] {
 .navbar .lang-switcher-dropdown .lang-option *,
 .navbar .lang-option,
 .navbar .lang-option * {
-  color: #333 !important;
+  color: var(--background-color, var(--background, var(--bg-light, #FDF6F2))) !important;
 }
 
 html[dir="rtl"] .lang-option {
@@ -1715,6 +1716,7 @@ html[lang="ar"] .lang-switcher-dropdown {
 .navbar .lang-option:hover * {
   color: #111 !important;
 }
+
 .lang-switcher-dropdown .lang-option:hover,
 .navbar .lang-switcher-dropdown .lang-option:hover,
 .navbar .lang-option:hover {
@@ -2058,9 +2060,27 @@ html[dir="rtl"] body {
 
 .lang-option:hover {
   background: #f5f5f5;
-}
-
-</style>
+}</style>
+    <!-- ZAPPY_INTEGRATION_START analytics:add_google_tag_manager -->
+<!-- Google Consent Mode v2 (default) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5HW9BK9H');</script>
+<!-- ZAPPY_INTEGRATION_END analytics:add_google_tag_manager -->
     <style id="zappy-critical-above-fold-css">
 html{box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}body{margin:0;min-width:320px;overflow-x:clip}img,svg,video{max-width:100%;height:auto}main{display:block}.container{width:min(100% - 32px,1200px);margin-inline:auto}.navbar,nav.navbar,header .navbar,header[role="banner"]{position:relative;z-index:1000;width:100%}.nav-container,.navbar .container{display:flex;align-items:center;justify-content:space-between;min-height:64px}.logo,.logo-link img{display:block;width:35px;height:35px;object-fit:contain}.nav-menu,#navMenu{list-style:none;margin:0;padding:0}.navbar a,.nav-menu a,#navMenu a,.navbar .nav-links a{color:inherit;text-decoration:none}.navbar .sub-menu,.nav-menu .sub-menu,#navMenu .sub-menu{display:none}.fa,.fas,.far,.fab,.fa-solid,.fa-regular,.fa-brands{display:inline-block;min-width:1em;text-align:center}html:not(#zappy-noop)[data-zappy-site-type="ecommerce"] .phone-header-btn,html:not(#zappy-noop) .navbar:has(.nav-ecommerce-icons)>.phone-header-btn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;pointer-events:none!important}.zappy-preview-empty-store-cta{display:none!important;visibility:hidden!important;height:0!important;max-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.zappy-catalog-menu{background:var(--surface-color,var(--surface,linear-gradient(135deg,#f8f9fa 0%,#fff 100%)));border-bottom:1px solid var(--border-color,#e5e7eb);padding:0;position:sticky;top:0;z-index:90}.zappy-catalog-menu[dir=rtl],.zappy-catalog-menu.rtl{direction:rtl}.zappy-catalog-menu[dir=ltr],.zappy-catalog-menu.ltr{direction:ltr}.catalog-menu-container{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 24px;overflow:visible}.catalog-menu-categories,.catalog-menu-list{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;padding:0;list-style:none}.catalog-menu-item{display:inline-flex;align-items:center;padding:8px 16px;font-size:14px;font-weight:500;color:var(--text-color,var(--text,#374151));text-decoration:none;border-radius:20px;white-space:nowrap}.catalog-menu-all{background:var(--primary-color,var(--primary,#111));color:var(--text-light,#fff)!important}.catalog-menu-parent{position:relative;display:inline-flex;align-items:center}.catalog-menu-trigger{display:inline-flex;align-items:center;gap:6px}.catalog-menu-chevron{flex-shrink:0}.catalog-menu-parent>.sub-menu{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}.hero-section,.index-hero-section,section[class*="hero"]{position:relative;overflow:hidden}.hero-section,.index-hero-section{min-height:560px}section[data-hero-type*="fullscreen"]{min-height:100vh}.hero-bg-wrapper,.hero-bg-image,section[class*="hero"] [class*="hero-bg"]{position:absolute;inset:0;width:100%;height:100%}.hero-bg-wrapper img,.hero-bg-image img,section[class*="hero"] [data-hero-bg],section[class*="hero"] img[data-hero-background="true"]{width:100%!important;height:100%!important;object-fit:cover!important;display:block}.hero-content,section[class*="hero"] .container{position:relative;z-index:2}@media(max-width:768px){:root{--header-height:72px;--total-header-height:72px;--zappy-mobile-menu-top:72px}html[data-zappy-site-type="ecommerce"] body{padding-top:var(--total-header-height,72px)}html[data-zappy-site-type="ecommerce"] body>nav.navbar,html[data-zappy-site-type="ecommerce"] body>.navbar:not(.zappy-catalog-menu){position:fixed!important;top:0;left:0;right:0;z-index:100000;width:100%;margin-bottom:0}.zappy-catalog-menu{position:fixed;top:var(--header-height,72px);left:0;right:0;z-index:99999}.nav-container,.navbar .container{min-height:60px}.nav-menu,#navMenu{max-width:100vw;overflow-x:hidden}.hero-section,.index-hero-section,section[class*="hero"],section[data-hero-type*="fullscreen"]{min-height:100svh}.hero-bg-wrapper,.hero-bg-image,.hero-scrim{min-height:100svh}}
 :root{--nav-bg:#1A1210}.navbar{background-color:#1A1210!important}
@@ -2151,7 +2171,11 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
 </head>
 <body>
 
-    <nav class="navbar"> <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" data-element-type="button" data-element-id="btn-1776866322410-druj85opj" data-native-element="true" data-i18n-aria-label="home_aria_label_145"> <svg style="display:block !important" class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"> <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> </svg> <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none !important"> <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> </svg> </button> <button class="phone-header-btn" data-phone="0553111246" aria-label="Call" data-element-type="button" data-element-id="btn-1776866322410-mduslyw4b" data-native-element="true" data-i18n-aria-label="home_aria_label_146"> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path> </svg> </button> <div class="nav-container"> <div class="nav-right-group"><div class="nav-brand"> <a href="/" class="logo-link" style="display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none;"> <img src="/assets/life-inside-logo-1781274591413-apqj8c.webp?v=1781274591641-82aamd" alt="Life Inside" class="logo" data-image-type="logo" data-i18n-alt="home_alt_133" decoding="async" width="35" height="35"> <span style="font-size: 23.4px; color: #C97B63; font-family: inherit; white-space: nowrap; line-height: 1; text-align: center; display: block; width: 100%; margin: 0 auto;" data-i18n="home_h1_1">ד"ר רון חר"ך</span> </a> </div><ul class="nav-menu" id="navMenu"><li><a href="/" data-i18n="home_nav_123">בית</a></li><li><a class="has-submenu-link" style="pointer-events:none;cursor:default;" data-i18n="home_nav_124">שירותי המרפאה</a><ul class="sub-menu"><li><a href="/first-pregnancy-ultrasound" class="" data-i18n="home_nav_125">בדיקת דופק ראשונה בהריון</a></li><li><a href="/rear-transparency" class="nav-link" data-i18n="home_nav_126">שקיפות עורפית</a></li><li><a href="/preliminary-review" class="nav-link" data-i18n="home_nav_127">סקירה מוקדמת</a></li><li><a href="/late-review" class="nav-link" data-i18n="home_nav_128">סקירה מאוחרת</a></li><li><a href="/third-trimester-ultrasound" class="nav-link" data-i18n="home_nav_129">סקירה שלישית להערכת התפתחות העובר</a></li><li><a href="/targeted-review" class="nav-link" data-i18n="home_nav_130">סקירה מכוונת</a></li></ul></li><li><a href="/about-dr-ron" data-i18n="home_nav_131">אודות ד״ר רון חר"ך</a></li><li><a href="/contact" data-i18n="home_nav_132">צור קשר</a></li></ul></div> <script data-no-icon-edit="true">(function(){function f(){var b=document.querySelector('.lang-switcher-current');if(!b)return;var n=b.closest('nav')||b.closest('header')||b.closest('.navbar');if(!n)return;var a=n.querySelector('.nav-menu a,.nav-links a');if(!a)a=n.querySelector('a:not(.lang-option):not(.lang-switcher-current):not([class*="logo"])');if(a){var c=getComputedStyle(a).color;if(c&&c!=='rgb(0, 0, 0)'&&c!=='rgba(0, 0, 0, 0)'){b.style.color=c;return;}}var s=getComputedStyle(n).backgroundColor;if(s&&s!=='rgba(0, 0, 0, 0)'&&s!=='transparent'){var m=s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);if(m){var l=(0.299*parseInt(m[1])+0.587*parseInt(m[2])+0.114*parseInt(m[3]))/255;b.style.color=l>0.5?'#1a1a1a':'#F3FAFF';}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',f);}else{setTimeout(f,0);}})()</script></div> </nav>
+    <!-- ZAPPY_INTEGRATION_START analytics:add_google_tag_manager -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HW9BK9H" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- ZAPPY_INTEGRATION_END analytics:add_google_tag_manager -->
+    <nav class="navbar"> <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" data-element-type="button" data-element-id="btn-1776866322410-druj85opj" data-native-element="true" data-i18n-aria-label="home_aria_label_145"> <svg style="display:block !important" class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"> <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> </svg> <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none !important"> <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> </svg> </button> <button class="phone-header-btn" data-phone="0553111246" aria-label="Call" data-element-type="button" data-element-id="btn-1776866322410-mduslyw4b" data-native-element="true" data-i18n-aria-label="home_aria_label_146"> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path> </svg> </button> <div class="nav-container"> <div class="nav-right-group"><div class="nav-brand"> <a href="/" class="logo-link" style="display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none;"> <img src="/assets/life-inside-logo-1781274591413-apqj8c.webp?v=1781274591641-82aamd" alt="Life Inside" class="logo" data-image-type="logo" data-i18n-alt="home_alt_133" decoding="async" width="35" height="35">  </a> </div><ul class="nav-menu" id="navMenu"><li><a href="/" data-i18n="home_nav_123">בית</a></li><li><a class="has-submenu-link" style="pointer-events:none;cursor:default;" data-i18n="home_nav_124">שירותי המרפאה</a><ul class="sub-menu"><li><a href="/first-pregnancy-ultrasound" class="" data-i18n="home_nav_125">בדיקת דופק ראשונה בהריון</a></li><li><a href="/rear-transparency" class="nav-link" data-i18n="home_nav_126">שקיפות עורפית</a></li><li><a href="/preliminary-review" class="nav-link" data-i18n="home_nav_127">סקירה מוקדמת</a></li><li><a href="/late-review" class="nav-link" data-i18n="home_nav_128">סקירה מאוחרת</a></li><li><a href="/third-trimester-ultrasound" class="nav-link" data-i18n="home_nav_129">סקירה שלישית להערכת התפתחות העובר</a></li><li><a href="/targeted-review" class="nav-link" data-i18n="home_nav_130">סקירה מכוונת</a></li></ul></li><li><a href="/about-dr-ron" data-i18n="home_nav_131">אודות ד״ר רון חר"ך</a></li><li><a href="/contact" data-i18n="home_nav_132">צור קשר</a></li></ul></div> <script data-no-icon-edit="true">(function(){function f(){var b=document.querySelector('.lang-switcher-current');if(!b)return;var n=b.closest('nav')||b.closest('header')||b.closest('.navbar');if(!n)return;var a=n.querySelector('.nav-menu a,.nav-links a');if(!a)a=n.querySelector('a:not(.lang-option):not(.lang-switcher-current):not([class*="logo"])');if(a){var c=getComputedStyle(a).color;if(c&&c!=='rgb(0, 0, 0)'&&c!=='rgba(0, 0, 0, 0)'){b.style.color=c;return;}}var s=getComputedStyle(n).backgroundColor;if(s&&s!=='rgba(0, 0, 0, 0)'&&s!=='transparent'){var m=s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);if(m){var l=(0.299*parseInt(m[1])+0.587*parseInt(m[2])+0.114*parseInt(m[3]))/255;b.style.color=l>0.5?'#1a1a1a':'#F3FAFF';}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',f);}else{setTimeout(f,0);}})()</script><div class="nav-personal-logo" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:112px; gap:2px; flex-shrink:0;"><img src="/assets/attached-1798115588151-yu97ma.webp?v=1798115588151" alt="ד״ר רון חר״ך – סמל המרפאה" decoding="async"><span>ד״ר רון חר״ך</span></div></div> </nav>
     <main>
     <section class="legal-page-content privacy-policy">
   <div class="container">
@@ -2239,8 +2263,44 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
     </main>
     <footer class="site-footer" dir="rtl"> <div class="footer-inner"> <div class="footer-top"> <!-- Column 1: Company Info --> <div class="footer-col footer-brand"> <div data-zappy-zoom-wrapper="true" data-element-id="img-1776974483874-dgwignotk" data-element-type="image" data-zappy-zoom-wrapper-width="224px" data-zappy-zoom-wrapper-height="70px" data-zappy-zoom-wrapper-width-mode="px" style="position: relative !important; overflow: hidden !important; width: 224px !important; max-width: 100% !important; margin-left: auto !important; margin-right: 0px !important; height: 70px !important; display: block !important;" data-zappy-zoom-clip="true" data-zappy-wrapper-margins-applied="true" data-zappy-zoom-wrapper-align="right"><img src="/assets/life-inside-logo-1777645382900-oo5nes.webp?v=1777645383114-cildo9" alt="Life Inside" class="logo" data-element-type="image" data-element-id="img-1776974483874-dgwignotk" data-zappy-footer-image="true" style="display: block !important; object-position: 50% 50% !important; object-fit: fill !important; margin: 0px !important; position: absolute !important; left: 0% !important; top: 0% !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important;" data-zappy-zoom="0.5" data-zappy-original-width="106.9907455444336" data-zappy-original-height="55.9953727722168" data-zappy-object-position="50% 50%" data-zappy-mobile-object-position="50% 47%" data-zappy-mobile-zoom="0.5" data-i18n-alt="home_alt_143" decoding="async" width="35" height="35"></div> <p class="footer-tagline" data-i18n="home_p_58">ד"ר רון חר"ך | החיים שלפני החיים</p> <div class="footer-social"><a href="https://facebook.com/profile.php?id=61583458506656" aria-label="Facebook" target="_blank" data-i18n-aria-label="home_aria_label_167"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z"></path></svg></a>
 <a href="https://www.instagram.com/dr_ron_charach/" aria-label="Instagram" data-zappy-original-link="true" data-zappy-orig-href="https://www.instagram.com/dr_ron_charach/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="home_aria_label_168"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z"></path></svg></a>
-<a href="https://wa.me/972553111246" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="home_aria_label_169"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4Z"></path></svg></a></div> </div> <!-- Column 2: Quick Links --> <div class="footer-col"> <h3 class="footer-heading" data-i18n="home_h3_22">ניווט מהיר</h3> <ul class="footer-links"> <li><a href="/clinic-services" data-i18n="home_link_89">שירותי המרפאה</a></li> <li><a href="/about-dr-ron" data-i18n="home_link_90">אודות ד״ר רון חר"ך</a></li> <li><a href="/contact" data-i18n="home_link_91">צור קשר</a></li> </ul> </div> <!-- Column 3: Contact Info --> <div class="footer-col"> <h3 class="footer-heading" data-i18n="home_h3_23">יצירת קשר</h3> <ul class="footer-contact"><li> <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span><span class="contact-text" data-i18n="home_span_78"><a href="mailto:dr.roncharach@gmail.com" data-i18n="home_link_92">dr.roncharach@gmail.com</a></span> </li><li> <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span> <span class="contact-text">055-3111246</span> </li><li><a href="/" style="display: flex; align-items: flex-start; gap: inherit;" data-i18n="home_link_93"><span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span> <span class="contact-text">בית מנצור 1, הנופר 2, רעננה, ישראל</span></a></li></ul> </div> <!-- Column 4: Decorative / Tagline --> <div class="footer-col footer-extra"> </div> </div> <!-- Map + Clinic Image side by side --> <div style="width: 100%; margin: 24px 0 0 0; display: flex; gap: 16px; height: 350px; border-radius: 12px; overflow: hidden;"> <div style="flex: 1; border-radius: 12px; overflow: hidden; height: 100%;"> <img src="/assets/beit-manzur-clinic-1777924506368-5rtxfg.webp?v=1777924508848" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#f9ede7,#f3e7da)'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#7c655e;font-size:0.95rem;text-align:center;padding:20px;\'>מרפאת Life Inside<br>בית מנצור 1, רעננה</div>';" alt="מרפאת Life Inside – בית מנצור רעננה" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px;" data-element-type="image" data-element-id="img-1778141330741-wneb0wwms" data-zappy-footer-image="true" data-i18n-alt="home_alt_144" loading="lazy" decoding="async" fetchpriority="low"> </div> <div style="flex: 1; border-radius: 12px; overflow: hidden; height: 100%;"> <iframe src="https://maps.google.com/maps?q=%D7%91%D7%99%D7%AA+%D7%9E%D7%A0%D7%A6%D7%95%D7%A8+1+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94&amp;output=embed&amp;z=17" style="width: 100%; height: 100%; border: none; display: block;" allowfullscreen="" loading="lazy"></iframe> </div> </div> <div class="footer-divider"></div> <!-- Bottom Bar --> <div class="footer-bottom"> <p class="footer-copyright" data-i18n="home_p_59">© 2026 Life Inside. כל הזכויות שמורות.</p> <div class="footer-legal"><a href="/privacy" data-i18n="home_link_94">מדיניות פרטיות</a> <a href="/terms" data-i18n="home_link_95">תנאי שימוש</a> <a href="/accessibility" data-i18n="home_link_96">נגישות</a> <a href="https://zappy5.com" target="_blank" class="zappy-attribution" data-i18n="home_link_97">נוצר באמצעות Zappy</a></div> </div> </div> </footer>
+<a href="https://wa.me/972553111246" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="home_aria_label_169"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4Z"></path></svg></a></div> </div> <!-- Column 2: Quick Links --> <div class="footer-col"> <h3 class="footer-heading" data-i18n="home_h3_22">ניווט מהיר</h3> <ul class="footer-links"> <li><a href="/#zappy-section-1" data-i18n="home_link_89">שירותי המרפאה</a></li> <li><a href="/about-dr-ron" data-i18n="home_link_90">אודות ד״ר רון חר"ך</a></li> <li><a href="/contact" data-i18n="home_link_91">צור קשר</a></li> </ul> </div> <!-- Column 3: Contact Info --> <div class="footer-col"> <h3 class="footer-heading" data-i18n="home_h3_23">יצירת קשר</h3> <ul class="footer-contact"><li> <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span><span class="contact-text" data-i18n="home_span_78"><a href="mailto:dr.roncharach@gmail.com" data-i18n="home_link_92">dr.roncharach@gmail.com</a></span> </li><li> <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span> <span class="contact-text">055-3111246</span> </li><li><a href="/" style="display: flex; align-items: flex-start; gap: inherit;" data-i18n="home_link_93"><span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span> <span class="contact-text">בית מנצור 1, הנופר 2, רעננה, ישראל</span></a></li></ul> </div> <!-- Column 4: Decorative / Tagline --> <div class="footer-col footer-extra"> </div> </div> <!-- Map + Clinic Image side by side --> <div style="width: 100%; margin: 24px 0 0 0; display: flex; gap: 16px; height: 350px; border-radius: 12px; overflow: hidden;"> <div style="flex: 1; border-radius: 12px; overflow: hidden; height: 100%;"> <img src="/assets/beit-manzur-clinic-1777924506368-5rtxfg.webp?v=1777924508848" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#f9ede7,#f3e7da)'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#7c655e;font-size:0.95rem;text-align:center;padding:20px;\'>מרפאת Life Inside<br>בית מנצור 1, רעננה</div>';" alt="מרפאת Life Inside – בית מנצור רעננה" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px;" data-element-type="image" data-element-id="img-1778141330741-wneb0wwms" data-zappy-footer-image="true" data-i18n-alt="home_alt_144" loading="lazy" decoding="async" fetchpriority="low"> </div> <div style="flex: 1; border-radius: 12px; overflow: hidden; height: 100%;"> <iframe src="https://maps.google.com/maps?q=%D7%91%D7%99%D7%AA+%D7%9E%D7%A0%D7%A6%D7%95%D7%A8+1+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94&amp;output=embed&amp;z=17" style="width: 100%; height: 100%; border: none; display: block;" allowfullscreen="" loading="lazy"></iframe> </div> </div> <div class="footer-divider"></div> <!-- Bottom Bar --> <div class="footer-bottom"> <p class="footer-copyright" data-i18n="home_p_59">© 2026 Life Inside. כל הזכויות שמורות.</p> <div class="footer-legal"><a href="/privacy" data-i18n="home_link_94">מדיניות פרטיות</a> <a href="/terms" data-i18n="home_link_95">תנאי שימוש</a> <a href="/accessibility" data-i18n="home_link_96">נגישות</a> <a href="https://zappy5.com" target="_blank" class="zappy-attribution" data-i18n="home_link_97">נוצר באמצעות Zappy</a></div> </div> </div> </footer>
     <div data-integration="accessibility:toolbar"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2731,7 +2791,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "ecom_formFileUnsupported": "סוג הקובץ אינו נתמך",
       "ecom_formFileFailed": "ההעלאה נכשלה. נסו שוב.",
       "ecom_formFileRemove": "הסרת הקובץ",
-      "home_h1_1": "&nbsp;ד\"ר רון חר\"ך",
+      "home_h1_1": "ד״ר רון חר״ך",
       "home_h1_2": "ד\"ר רון חר\"ך&nbsp;",
       "home_h1_3": "רפואה מדויקת.",
       "home_h1_4": "נוכחות אנושית.",
@@ -2750,9 +2810,9 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_p_32": "ממפגש הראשון ועד הלידה – מרפאת Life Inside מציעה מסלול בדיקות מותאם אישית, המשלב טכנולוגיה מתקדמת עם גישה חמה ואנושית. כל שלב תוכנן כדי לספק לכם את המידע, הביטחון והשקט הנפשי שמגיע לכם.",
       "home_p_33": "בשלב הרגיש ביותר של ההריון ד\"ר חר\"ך מלווה אתכם עם בדיקות מדויקות המאשרות את התפתחות העובר ומאפשרות זיהוי מוקדם של&nbsp; ממצאים חריגים.",
       "home_p_34": "סקירת המערכות הפרטית ברעננה מתבצעת על ידי טכנולוגית האולטרסאונד המתקדמת ביותר, תוך בחינה מדוקדקת של כל מערכות הגוף של העובר, כולל מוח, לב, איברים פנימיים וגפיים.",
-      "home_p_35": "בשליש השלישי אנו ממשיכים ללוות אתכם עם סקירות מכוונות ומעקב צמוד, במיוחד בהריונות בסיכון גבוה, בכדי להבטיח התפתחות תקינה של העובר לקראת הלידה ולתכנן את המשך המעקב בהתאם לממצאים.",
+      "home_p_35": "בשליש השלישי אנו ממשיכים ללוות אתכם עם סקירות מכוונות ומעקב צמוד, במיוחד בהריונות בסיכון גבוה, כדי להעריך את התפתחות העובר ולתכנן את המשך המעקב בהתאם לממצאים.",
       "home_p_36": "ביקורות לקוחות",
-      "home_p_37": "חוויות אמיתיות של המטופלות מהמרפאה שלנו ברעננה",
+      "home_p_37": "לכל הביקורות בגוגל",
       "home_p_38": "<strong class=\"rev-card__name\">חן א.</strong>",
       "home_p_39": "רציתי לשתף בחוויה מצוינת ומרגיעה במיוחד. הגענו לבדיקה עם לא מעט חששות, ויצאנו בתחושת ביטחון ורוגע. ד״ר רון חר״ך רופא מקצועי מאוד, יסודי ומדויק, מקדיש זמן אמיתי לבדיקה ומדקדק בכל פרט. מעבר למקצועיות המרשימה, הוא מסביר בסבלנות רבה, עונה על כל שאלה בנחת ובגובה העיניים, ונותן תחושה שרואים אותך באמת.הרגשנו אכפתיות, רגישות והתחשבות לאורך כל הבדיקות שבוצעו על ידו וזה לא מובן מאליו. ממליצה בחום לכל מי שמחפשת רופא יסודי, אנושי ומרגיע בתקופה כל כך משמעותית.תודה רבה על ליווי מקצועי ואנושי כאחד .‎",
       "home_p_40": "<strong class=\"rev-card__name\">יהודית א.</strong>",
@@ -2769,28 +2829,34 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_p_51": "מרפאת Life Inside ברעננה מספקת הצצה מרתקת לחיים שלפני החיים ושואפת לספק לכל אישה בהריון&nbsp; סביבה שבה המידע הרפואי המתקדם ביותר מועבר בבהירות, ברגישות ובליווי אישי מלא.&nbsp;",
       "home_p_52": "ד\"ר רון חר\"ך, מסביר על חשיבות הגילוי המוקדם של הפרעות בהתפתחות העובר.",
       "home_p_53": "לקריאת הכתבה המלאה ←",
-      "home_p_54": "במרפאה נעשה שימוש במכשור אולטרה־סאונד מהמתקדמים בעולם, המאפשר אבחון עוברי ברמה גבוהה במיוחד, עם איכות הדמיה יוצאת דופן, דיוק קליני וחוויית בדיקה אישית ומוקפדת.",
+      "home_p_54": "במרפאה נעשה שימוש במכשיר GE Voluson Expert 22, המיועד להדמיית אולטרסאונד מיילדותית מתקדמת. הבדיקה מתבצעת ביסודיות, תוך הסבר אישי על הממצאים.",
       "home_p_55": "כל ממצא מוסבר בשפה פשוטה ומובנת. אנחנו מאמינים שמידע מדויק, המועבר בשקיפות ובסבלנות, מפחית חרדה ומאפשר לכם לקבל החלטות מושכלות לאורך כל ההריון.",
       "home_p_56": "הריון הוא מסע רגשי עמוק. אנחנו כאן לא רק כרופאים, אלא כשותפים מלאים לדרך&nbsp; מהבדיקה הראשונה ועד הלידה, עם נגישות, סבלנות ותשומת לב אישית לכל זוג.",
       "home_p_57": "אנו מציעים ליווי מקיף ואישי לכל שלבי ההריון והצצה מרתקת לחיים שלפני החיים.&nbsp;&nbsp;ד\"ר רון חר\"ך ישמח לעמוד לרשותכם.",
       "home_p_58": "ד\"ר רון חר\"ך | החיים שלפני החיים",
       "home_p_59": "© 2026 Life Inside. כל הזכויות שמורות.",
       "new_a_373": "",
+      "new_a_382": "סקירה שלישית",
+      "new_a_383": "בדיקת דופק עוברי",
+      "new_a_384": "בדיקת שקיפות עורפית",
+      "new_a_385": "סקירת מערכות מוקדמת",
+      "new_a_386": "סקירת מערכות מאוחרת",
+      "new_a_387": "לתיאום בטלפון",
       "new_p_177": "<span>לעוד מידע אודות ד\"ר חר\"ך</span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
       "new_p_187": "&nbsp;ה",
       "new_p_188": "<span style=\"color: #ffffff !important\"><span></span>מומחה ברפואת עובר ובדיקות אולטרסאונד בהריוןליווי אישי, מקצועי ומלא חמלה לאורך כל ההריון&nbsp;&nbsp;מפעימה ראשונה ועד הלידה - בחיים שלפני החיים.</span>",
       "new_p_192": "הבדיקה מתאימה לנשים המעוניינות בהערכה נוספת ומעמיקה בשליש השלישי, וכן במצבים שבהם יש צורך במעקב אחר ממצא קודם, הערכת גדילה, חשד לשינוי בכמות מי השפיר, הריון בסיכון, או רצון לקבל תמונה עדכנית ומקיפה יותר לקראת המשך ההריון והלידה.",
       "new_p_196": "הזן את טקסט הפסקה שלך...",
-      "new_p_275": "ד\"ר רון חר\"ך נשוי ואב לשניים\nרופא בכיר ומנהל המרפאה לנוירולוגיה של העובר במרכז הרפואי רבין - בילינסון.\n בעל ניסיון מקצועי עשיר, השכלה רחבה ומחויבות למצוינות רפואית",
+      "new_p_275": "ד״ר רון חר״ך הוא רופא בכיר ומנהל המרפאה לנוירולוגיה של העובר במרכז הרפואי רבין-בילינסון. במרפאתו הפרטית ברעננה הוא משלב ניסיון באבחון עוברי ובאולטרסאונד מיילדותי עם הסבר ברור ויחס אישי. נשוי ואב לשניים.",
       "new_p_278": "ד\"ר חר\"ך הוא בוגר בהצטיינות של בית הספר לרפואה ע\"ש ג'וייס וארווין גולדמן באוניברסיטת בן גוריון, ובעל תואר שני בניהול מערכות בריאות מבית הספר למנהל עסקים באוניברסיטת בן גוריון. בשנת 2018 סיים את התמחותו במיילדות וגינקולוגיה בבית החולים סורוקה בהצטיינות יתרה, ולאחר מכן העמיק את מומחיותו באולטרסאונד מיילדותי וגינקולוגי כרופא בכיר בבית החולים הדסה בירושלים.",
-      "new_p_279": "בשנים 2021-2023 ביצע ד\"ר חר\"ך תת-התמחות קלינית בתחום רפואת העובר והאולטרסאונד המיילדותי במרכז BCNatal Fetal Medicine research center&nbsp; בברצלונה, אחד המרכזים המובילים בעולם בתחום רפואת העובר. תקופה זו אפשרה לו לרכוש כלים וטכניקות מתקדמות שמציבות אותו בקדמת החדשנות הרפואית.",
+      "new_p_279": "בשנים 2021-2023 השלים ד״ר חר״ך תת־התמחות קלינית ברפואת העובר ובאולטרסאונד מיילדותי במרכז BCNatal בברצלונה. במסגרת ההכשרה העמיק את ניסיונו באבחון טרום־לידתי ובטכניקות הדמיה מתקדמות.",
       "new_p_280": "עם שובו ארצה, התמנה לרופא בכיר ביחידה לנוירולוגיה עוברית במרכז הרפואי בילינסון, ובהמשך מונה למנהל המרפאה לנוירולוגיה של העובר. במקביל, הקים את מרפאת Life Inside ברעננה — מרפאה פרטית המביאה את הסטנדרטים הגבוהים ביותר של רפואת העובר העולמית לנגישות מלאה עבור המטופלות הישראליות.",
       "new_p_285": "המרכז הרפואי רבין-בילינסון, פתח תקווה",
       "new_p_286": "רופא בכיר ביחידה לדימות במיילדות, גינקולוגיה ורפואת העובר במרכז הרפואי רבין - בילינסון&nbsp; ומנהל המרפאה לנוירולוגיה של העובר במרכז הרפואי בילינסון",
       "new_p_288": "עם חזרתו לישראל, ד\"ר חר\"ך התמנה לרופא בכיר ביחידה לדימות במיילדות, גינקולוגיה ורפואת העובר במרכז הרפואי רבין - בילינסון, שם הוא מוביל את תחום הנוירולוגיה של העובר ומנהל את המרפאה הייעודית לטיפול במקרים מורכבים הקשורים למוח העובר.&nbsp;\n&nbsp;תחומי עיסוקו כוללים בין היתר:&nbsp;\n- טיפול בהריונות בסיכון גבוה\n- אבחון טרום לידתי\nמחקר בנושא מומים עובריים, עם דגש על מוח העובר\nסקירות מכוונות למוח העובר&nbsp;&nbsp;",
       "new_p_289": "ד\"ר חר\"ך משלב בעבודתו הקלינית והמחקרית את המומחיות הטכנית לצד גישה אנושית ואישית למטופלות. הוא שואף לספק את הטיפול המדויק והמתקדם ביותר, תוך שמירה על קשר הדוק ומכיל עם המטופלות.\nעם חזון רפואי וחתירה מתמדת למצוינות, ד\"ר חר\"ך מעניק מענה מקיף ומעמיק לכל אישה בהריון.",
       "new_p_290": "עם חזרתו לישראל, ד\"ר חר\"ך התמנה לרופא בכיר ביחידה לדימות במיילדות, גינקולוגיה ורפואת העובר במרכז הרפואי רבין - בילינסון, שם הוא מוביל את תחום הנוירולוגיה של העובר ומנהל את המרפאה הייעודית לטיפול במקרים מורכבים הקשורים למוח העובר. תחומי עיסוקו כוללים בין היתר&nbsp;&nbsp;\n- טיפול בהריונות בסיכון גבוה&nbsp;\n- אבחון טרום לידתי&nbsp;&nbsp;\n- מחקר בנושא מומים עובריים, עם דגש על מוח העובר&nbsp;\n- סקירות מכוונות למוח העובר&nbsp;",
-      "new_p_318": "&nbsp; מומחה לרפואת עובר ואולטרהסאונד בהריון.\n&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;\n<span style=\"color: #8ae6e6 !important\">&nbsp; בית מנצור 1&nbsp; רעננה.</span>",
+      "new_p_318": "מומחה לרפואת עובר ואולטרסאונד מיילדותי.\nמרפאה פרטית בבית מנצור, רעננה.",
       "new_p_319": "<span style=\"color: #f5f5dc !important\">מומחה ברפואת עובר ואולטרהסאונד בהריון&nbsp;\nליווי אישי, מקצועי ואנושי - מדופק ראשון ועד לידה&nbsp;\n\n</span>",
       "new_p_321": "<span><span>לעוד מידע אודות ד\"ר חר\"ך</span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
       "new_p_322": "<span><span>לעוד מידע אודות ד\"ר חר\"ך</span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
@@ -2808,14 +2874,17 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_p_345": "<span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
       "new_p_347": "<span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
       "new_p_349": "<span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
-      "new_p_353": "הבדיקה מתקיימת במרפאתנו באופן פרטי, ואינה בהסדר עם קופות החולים אך תוכלו ליהנות מהחזרים כספיים משמעותיים&nbsp;",
+      "new_p_353": "הבדיקות במרפאה מתקיימות באופן פרטי, ללא הסדר ישיר עם קופות החולים. ניתן לקבל החזר בהתאם לסוג הבדיקה, לתנאי הביטוח וליתרת הזכאות",
       "new_p_355": "סל הריון – קופות החולים",
-      "new_p_359": "חשוב לדעת: הבדיקה עצמה פרטית ואינה מתבצעת דרך קופת החולים. עם זאת, באפשרותכם להגיש בקשה להחזר דרך הביטוחים המשלימים של קופות החולים (מכבי שלי, כללית מושלם, לאומית כסף ועוד) ולקבל החזרים נדיבים במסגרת סל ההריון.",
+      "new_p_359": "בחלק מהבדיקות ייתכן החזר במסגרת סל ההריון של הביטוח המשלים, בהתאם לתנאי הקופה, לסוג הבדיקה וליתרת הזכאות. מומלץ לברר לפני קביעת התור.",
       "new_p_364": "החזר מלא – עד 100%",
-      "new_p_368": "ייתכן שתהיי זכאית להחזר על הבדיקה, בהתאם לתנאי הפוליסה שלך. מומלץ לבדוק את פוליסה האישית שלכם ",
+      "new_p_368": "בהתאם לתנאי הפוליסה, ייתכן שתהיי זכאית להחזר. מומלץ לבדוק את הזכאות מראש מול חברת הביטוח.",
       "new_p_372": "רוצים לדעת בדיוק כמה מגיע לכם?",
       "new_p_375": "<span><span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
       "new_p_377": "<span><span><span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span>  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">לחץ כאן</a>",
+      "new_p_390": "קיימת אפשרות לזכאות להחזר כספי במסגרת סל ההיריון של הביטוח המשלים בקופת החולים, בהתאם לסוג הבדיקה וליתרת הזכאות.",
+      "new_p_391": "אם ברשותך ביטוח בריאות פרטי, ייתכן שתהיי זכאית להחזר כספי בהתאם לתנאי הפוליסה שלך.",
+      "new_p_392": "מומלץ לבדוק את זכאותך מול הגורם המבטח לפני הבדיקה.",
       "home_h3_10": "רופא בכיר ומנהל המרפאה לנוירולוגיה של העובר במרכז הרפואי רבין-בילינסון, ד״ר חר״ך משלב הכשרה בינלאומית עם גישה אנושית, רגישה ומדויקת - ליווי אישי לכל מטופלת, מתחילת ההריון ועד הלידה.",
       "home_h3_11": "תת התמחות ב&nbsp; BCNatal ברצלונה",
       "home_h3_12": "מנהל תחום נוירולוגיית העובר בילינסון",
@@ -2833,8 +2902,8 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_h2_191": "למי מתאימה סקירה שלישית?",
       "new_h2_195": "כותרת חדשה",
       "new_h2_317": "כותרת חדשה",
-      "new_h2_320": "&nbsp; רפואת עובר מתקדמת. יחס אישי. שקט נפשי.",
-      "new_h2_352": "החזרים כספיים – מגיע לכם!",
+      "new_h2_320": "סקירות מערכות ורפואת עובר מתקדמת. יחס אישי. שקט נפשי.",
+      "new_h2_352": "החזרים כספיים בהתאם לזכאות",
       "new_h3_171": "<span style=\"color: #f5f5dc !important\">מומחה ברפואת עובר ואולטרסאונד מיילדותי&nbsp;</span>",
       "new_h3_173": "<span style=\"color: #f5f5dc !important\">ליווי אישי, מקצועי ואנושי לאורך כל ההריון&nbsp;&nbsp;</span>",
       "new_h3_175": "<span style=\"color: #f5f5dc !important\">מדופק ועד לידה - החיים שלפני החיים.</span>",
@@ -2852,6 +2921,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_h3_287": "תחומי מומחיות",
       "new_h3_354": "ביטוחים משלימים:  סל ההריון של קופות החולים",
       "new_h3_363": "ביטוחי בריאות פרטיים",
+      "new_h3_389": "ביטוחים משלימים של קופות החולים",
       "new_li_207": "ממצאים במוח ובמערכת העצבים המרכזית",
       "new_li_208": "חשד לדימום מוחי",
       "new_li_209": "חשד לזיהום עם מעורבות מוחית",
@@ -2943,8 +3013,8 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "terms_p_28": "© 2026 Life Inside. כל הזכויות שמורות.",
       "new_div_281": "<span class=\"about-profile-chip\" style>בוגר BCNatal</span>",
       "new_div_283": "2023–היום",
-      "new_div_356": "75%–80%\n          החזר",
-      "new_div_365": "עד 80%\n          החזר&nbsp;",
+      "new_div_356": "בהתאם לזכאות",
+      "new_div_365": "לפי תנאי הפוליסה",
       "terms_h2_10": "9. שינוי תנאי השימוש",
       "terms_h2_11": "10. סיום השירות",
       "terms_h2_12": "11. דין חל ויישוב סכסוכים",
@@ -3017,7 +3087,6 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_div_107": "שליש שני",
       "home_div_108": "סקירת מערכות מוקדמת: הערכה אנטומית ראשונה בשבועות 13-17",
       "home_div_109": "סקירת מערכות מאוחרת: הערכה אנטומית מפורטת בשבועות 21–24,",
-      "home_div_110": "סקירה מכוונת: בדיקה ממוקדת לאיתור ממצא ספציפי או מעקב אחר חשד שעלה בסקירה קודמת&nbsp; כגון מוח, לב, כליות מערכת העיכול או גפיים",
       "home_div_111": "שליש שלישי",
       "home_div_112": "סקירה שלישית – מעקב גדילה והתפתחות זיהוי ממצאים מאוחרים (כמו הפרעות בהתפתחות המוח, כליות, שלד וכו') הערכת גדילה, נפח מי שפיר ותפקוד שליה",
       "home_div_113": "סקירות מכוונות וטיפול בהריון בסיכון גבוה מעקב אישי ומותאם לכל מטופלת עם ממצאים מיוחדים.",
@@ -3030,14 +3099,14 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_div_120": "★★★★★",
       "home_div_121": "בתוך שבועיים: שני עוברים אובחנו עם ממצא נדיר במוח",
       "home_div_122": "מהתקשורת mako | בריאות",
-      "home_link_80": "לתיאום תור",
+      "home_link_80": "לתיאום תור בוואטסאפ",
       "home_link_81": "אודות ד״ר רון",
       "home_link_82": "לחץ כאן",
       "home_link_83": "לתיאום בדיקה",
       "home_link_84": "לחץ כאן",
-      "home_link_85": "חוויות אמיתיות של המטופלות מהמרפאה שלנו ברעננה",
+      "home_link_85": "לכל הביקורות בגוגל",
       "home_link_86": "קבעו תור עכשיו\n ←",
-      "home_link_87": "בתוך שבועיים: שני עוברים אובחנו עם ממצא נדיר במוח\n          \n          \n            \n              מהתקשורת\n              mako | בריאות\n            \n            \n            ד\"ר רון חר\"ך, מסביר על חשיבות הגילוי המוקדם של הפרעות בהתפתחות העובר.\n            \n              לקריאת הכתבה המלאה\n              ←",
+      "home_link_87": "",
       "home_link_88": "לתיאום תור",
       "home_link_89": "שירותי המרפאה",
       "home_link_90": "אודות ד״ר רון חר\"ך",
@@ -3060,13 +3129,14 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_nav_132": "צור קשר",
       "home_span_78": "dr.roncharach@gmail.com",
       "new_span_183": "<span><h3 style><span style=\"color: #f5f5dc !important\">מומחה ברפואת עובר ואולטרסאונד בהריון</span></h3><h3 style><span style=\"color: #f5f5dc !important\">ליווי אישי, מקצועי ואנושי לאורך כל ההיריון&nbsp;&nbsp;</span></h3><h3 style><span style=\"color: #f5f5dc !important\">מדופק ראשון ועד הלידה - בחיים שלפני החיים.</span></h3><p></p></span><p></p>",
-      "new_span_360": "כיסוי במסגרת סל הריון",
-      "new_span_361": "הגשה פשוטה דרך האתר או האפליקציה",
-      "new_span_362": "החזר תוך 30 ימי עסקים",
-      "new_span_369": "כיסוי מלא בכפוף לתנאי הפוליסה",
-      "new_span_370": "החזר ישירות לחשבון הבנק",
+      "new_span_360": "החזר אפשרי במסגרת סל ההריון",
+      "new_span_361": "בדיקת הזכאות מול קופת החולים",
+      "new_span_362": "מועד ההחזר בהתאם לתנאי הקופה",
+      "new_span_369": "היקף הכיסוי בהתאם לתנאי הפוליסה",
+      "new_span_370": "אופן ההחזר בהתאם לתנאי הביטוח",
       "new_span_371": "ליווי והכוונה בתהליך המימוש",
-      "new_span_381": "<span style=\"color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.2;\">@dr_roncharach</span> <span style=\"color: rgba(255,255,255,0.92); font-size: 0.95rem; line-height: 1.5;\">עקבו אחרינו באינסטגרם – עדכונים, תוכן וסרטונים מהמרפאה</span> <span style=\"display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 0.9rem; font-weight: 600; margin-top: 4px;\" direction=\"rtl\">כניסה לאינסטגרם ←</span>",
+      "new_span_381": "@dr_roncharach עקבו אחרינו באינסטגרם – עדכונים, תוכן וסרטונים מהמרפאה כניסה לאינסטגרם ←",
+      "new_span_388": "Click to add embed URL",
       "privacy_h1_1": "מדיניות פרטיות",
       "privacy_h2_2": "1. איסוף מידע",
       "privacy_h2_3": "2. שימוש במידע",
@@ -3224,7 +3294,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "contact_label_65": "דואר אלקטרוני",
       "contact_label_66": "טלפון",
       "contact_label_67": "הודעה",
-      "late_review_h1_1": "סקירה מאוחרת",
+      "late_review_h1_1": "סקירת מערכות מאוחרת",
       "late_review_h2_2": "מהי סקירת המערכות המאוחרת?",
       "late_review_h2_3": "לב העובר — מוקד מרכזי בסקירה",
       "late_review_h2_4": "שאלות נפוצות",
@@ -3233,7 +3303,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "late_review_h3_7": "הבדיקה כוללת הערכה של המוח, הלב, עמוד השדרה, הפנים, הגפיים, הכליות, מערכת העיכול ואיברים נוספים. הסקירה מאפשרת לזהות ממצאים מבניים שעשויים להופיע או להתבהר רק בהמשך ההריון.",
       "late_review_h3_8": "כמו כן, ניתן להעריך את גדילת העובר, את כמות מי השפיר, את מיקום השליה ולעיתים גם לבצע הערכה של זרימות דם בהתאם לצורך הקליני.",
       "late_review_h3_9": "ד\"ר חר\"ך מבצע את הסקירה בגישה מקצועית, יסודית ורגישה, תוך שימוש במכשור אולטרסאונד מתקדם המאפשר הדמיה איכותית וברורה. במהלך הבדיקה ניתן דגש על הסבר ברור, סבלני ומותאם אישית, כדי להעניק להורים תחושת ביטחון והבנה מלאה.",
-      "late_review_p_12": "לקביעת תור ←",
+      "late_review_p_12": "לתיאום סקירה מאוחרת",
       "late_review_p_13": "זרקור על לב הועבר",
       "late_review_p_14": "הערכת לב העובר היא אחד האתגרים המורכבים והחשובים ביותר בסקירת המערכות המאוחרת. ד\"ר חר\"ך מבצע בדיקה אקוקרדיוגרפית מקיפה של מבנה הלב תוך שימוש בטכניקות הדמיה מתקדמות.",
       "late_review_p_15": "צרו קשר עם מרפאת Life Inside ברעננה לקביעת תור עם ד\"ר רון חר\"ך. אנחנו כאן לענות על כל שאלה ולהעניק לכם שקט נפשי לאורך ההריון.",
@@ -3280,7 +3350,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "about_dr_ron_p_23": "המרכז הרפואי הדסה, ירושלים",
       "about_dr_ron_p_24": "רופא בכיר בחדר לידה, מחלקת הריון בסיכון גבוה ויחידת האולטרסאונד המיילדותי והגניקלוגי",
       "about_dr_ron_p_25": "BCNatal Fetal Medicine, ברצלונה, ספרד",
-      "about_dr_ron_p_26": "הכשרה קלינית מעמיקה באחד המרכזים המובילים בעולם לרפואת עובר — רכישת טכניקות וכלים מתקדמים בתחום נוירולוגיית העובר, ניתוחים תוך רחמיים, ואבחון מומים עובריים. תקופה זו מציבה את ד״ר חר״ך בקדמת החדשנות הרפואית .",
+      "about_dr_ron_p_26": "הכשרה קלינית ברפואת עובר, בדגש על נוירולוגיית העובר, ניתוחים תוך־רחמיים ואבחון מומים עובריים.",
       "about_dr_ron_p_27": "מרפאת Life Inside ברעננה",
       "about_dr_ron_p_28": "ד״ר רון חר\"ך וצוות המרפאה ישמחו ללוות אתכם לאורך כל ההריון — מהבדיקות הראשונות ועד הלידה. פנו אלינו לקבלת ייעוץ אישי ומקצועי בסקירת מערכות פרטית ברעננה.",
       "about_dr_ron_p_29": "ד\"ר רון חר\"ך | החיים שלפני החיים",
@@ -3351,7 +3421,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "late_review_btn_41": "כמה זמן נמשכת הסקירה?",
       "late_review_btn_42": "מה אם לא רואים כל המבנים?",
       "late_review_btn_43": "האם צריך הכנה מיוחדת לסקירה?",
-      "late_review_div_49": "בדיקת אולטרסאונד | שבועות 21–24",
+      "late_review_div_49": "מרפאה פרטית ברעננה | שבועות 21-24",
       "late_review_div_50": "סקירה מאוחרת מלאה נמשכת בדרך כלל כשעה. משך הבדיקה תלוי במיקום העובר, בכמות מי השפיר ובמורכבות הממצאים. ד\"ר חר\"ך מקפיד לא לסיים את הבדיקה עד שכל המבנים נראו בצורה מיטבית.",
       "late_review_div_51": "לעיתים, בשל מיקום העובר, מבנה הבטן או כמות מי השפיר, לא ניתן לראות את כל המבנים בבדיקה אחת. במקרה כזה ד\"ר חר\"ך יתעד אילו מבנים לא נראו ויקבע מועד לבדיקה משלימה ללא תוספת תשלום.",
       "late_review_div_52": "הסקירה המאוחרת אינה דורשת הכנה מיוחדת. אין צורך להגיע עם שלפוחית מלאה. מומלץ לאכול ארוחה קלה כשעה לפני הבדיקה — לעיתים פעילות העובר לאחר אכילה מסייעת לקבל תמונות טובות יותר. כדאי להגיע עם בגדים נוחים ולהביא את ממצאי הבדיקות הקודמות ואת ספר ההריון.",
@@ -3459,7 +3529,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_aria_label_168": "אינסטגרם",
       "home_aria_label_169": "וואטסאפ",
       "home_aria_label_170": "וואטסאפ",
-      "late_review_link_30": "לקביעת תור ←",
+      "late_review_link_30": "לתיאום סקירה מאוחרת",
       "late_review_link_31": "וואטסאפ לקביעת תור",
       "late_review_link_32": "שירותי המרפאה",
       "late_review_link_33": "אודות ד״ר רון חר\"ך",
@@ -3497,7 +3567,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "terms_aria_label_79": "פייסבוק",
       "terms_aria_label_80": "אינסטגרם",
       "terms_aria_label_81": "WhatsApp",
-      "about_dr_ron_link_41": "לקביעת תור",
+      "about_dr_ron_link_41": "<a href=\"https://wa.me/972553111246\" class=\"li-cta-btn-dark\" aria-label=\"שלחו הודעת וואטסאפ לקביעת תור\" target=\"_blank\" rel=\"noopener noreferrer\" data-element-type=\"button\" data-element-id=\"zappy-drop-4s77vw62q\" data-native-element=\"true\" style=\"outline: none; color: var(--text-color, #1a1a1a) !important; border-color: transparent !important; background-color: transparent !important; background-image: none !important;\" data-i18n-aria-label=\"third_trimester_ultrasound_aria_label_69\" data-text-color=\"dark\"><i class=\"fab fa-whatsapp\" style=\"font-size: 1.2rem; margin-left: 8px;\"></i>לקביעת תור</a>",
       "about_dr_ron_link_42": "קביעת תור עכשיו",
       "about_dr_ron_link_43": "שירותי המרפאה",
       "about_dr_ron_link_44": "אודות ד״ר רון חר\"ך",
@@ -3659,7 +3729,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_h3_7": "מעבר למדידת השקיפות עצמה, הבדיקה מאפשרת הערכה מוקדמת של גיל ההריון, דופק העובר, מספר העוברים, ולעיתים גם התרשמות ראשונית ממבנים אנטומיים מרכזיים. כאשר הבדיקה מתבצעת על ידי רופא מנוסה ובציוד אולטרסאונד מתקדם, ניתן לקבל כבר בשלב מוקדם מידע משמעותי על התפתחות ההריון.",
       "rear_transparency_h3_8": "חשוב לדעת: שקיפות עורפית היא בדיקת סקר - כלומר, היא אינה מאבחנת בוודאות בעיה כרומוזומלית, אלא מעריכה את רמת הסיכון. חישוב הסיכון הסופי נקבע לאחר השלמת בדיקות הדם של הסקר הביוכימי של השליש הראשון והשליש השני. ניתן לבצע גם בדיקת NIPT, בדיקת צ'יפ גנטי , אקסום&nbsp; או בדיקות אבחנתיות נוספות.",
       "rear_transparency_h3_9": "אצל ד״ר חר״ך מתבצעת בדיקת השקיפות העורפית בגישה מקצועית, רגועה ואישית, תוך שימוש במכשור אולטרסאונד מתקדם וברמת דיוק גבוהה, כדי להעניק להורים מידע ברור, אמין ומרגיע כבר בתחילת הדרך.",
-      "rear_transparency_p_13": "לקביעת תור ←",
+      "rear_transparency_p_13": "לתיאום שקיפות עורפית",
       "rear_transparency_p_14": "המידע על טווח הביצוע והמהות של הבדיקה מבוסס על הנחיות מקובלות בתחום רפואת העובר, כולל FMF ו-ACOG.",
       "rear_transparency_p_15": "בדיקת השקיפות העורפית אינה בדיקה אבחנתית — היא מעריכה את רמת הסיכון ומשולבת עם ממצאים נוספים ובדיקות דם ליצירת תמונת סיכון מדויקת.",
       "rear_transparency_p_16": "ד\"ר רון חר\"ך — Life Inside. ליווי מקצועי, חם ומדויק לאורך כל ההריון. צרו קשר היום לקביעת מועד הבדיקה.",
@@ -3725,7 +3795,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "clinic_services_span_91": "בית מנצור 1, הנופר 2, רעננה, ישראל",
       "clinic_services_span_92": "[email protected]",
       "legal_accessibility_p_9": "[business_name] מחויבת להנגיש את השירותים לכלל הציבור. אנו פועלים ליישם את הנחיות התקן הישראלי \n            (ת\"י 5568) המבוסס על הנחיות WCAG 2.1 ברמת AA.",
-      "preliminary_review_h1_1": "סקירה מוקדמת",
+      "preliminary_review_h1_1": "סקירת מערכות מוקדמת",
       "preliminary_review_h2_2": "מהי סקירת המערכות המוקדמת?",
       "preliminary_review_h2_3": "שאלות נפוצות",
       "preliminary_review_h2_4": "מוכנים לקבוע תור לסקירה מוקדמת?",
@@ -3734,7 +3804,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_h3_7": "במרפאה הסקירה מתבצעת בגישה יסודית, רגישה ומקצועית, תוך שימוש במכשור אולטרסאונד מתקדם במיוחד, המאפשר הדמיה איכותית וברורה של העובר גם בשלבי ההריון המוקדמים.",
       "preliminary_review_h3_8": "במהלך הבדיקה ניתן דגש על הסבר ברור, שקיפות מלאה ומענה לשאלות, מתוך הבנה שמדובר בבדיקה משמעותית ומרגשת עבור ההורים. הבדיקה מתאימה לנשים המעוניינות בהערכה מוקדמת, מקצועית ומקיפה של מבנה העובר והתפתחותו.",
       "preliminary_review_h3_9": "ניווט מהיר",
-      "preliminary_review_p_11": "לקביעת תור ←",
+      "preliminary_review_p_11": "לתיאום סקירה מוקדמת בוואטסאפ",
       "preliminary_review_p_12": "צרו קשר עם מרפאת Life Inside ברעננה לקביעת תור עם ד\"ר רון חר\"ך. אנחנו כאן לענות על כל שאלה ולהעניק לכם שקט נפשי לאורך ההריון.",
       "preliminary_review_p_13": "ד\"ר רון חר\"ך | החיים שלפני החיים",
       "preliminary_review_p_14": "© 2026 Life Inside. כל הזכויות שמורות.",
@@ -3789,7 +3859,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_btn_38": "האם ניתן לדעת את מין העובר",
       "rear_transparency_btn_39": "מתי מקבלים תוצאות?",
       "rear_transparency_btn_40": "האם ניתן לשלב שקיפות עורפית עם סקירה מוקדמת?",
-      "rear_transparency_div_45": "בדיקת אולטרסאונד | שבועות 11.0–13.6",
+      "rear_transparency_div_45": "<span style=\"color: #ffffff !important\">מרפאה פרטית ברעננה | שבועות </span><span style=\"color: #ffffff !important\"><span></span>11+0 עד 13+6</span>",
       "rear_transparency_div_46": "ממצא של שקיפות גבוהה אינו אבחנה , הוא מצביע על סיכון מוגבר הדורש בירור נוסף. ד\"ר חר\"ך ידריך אתכם לגבי הצעדים הבאים: בדיקת NIPT, בדיקת מי שפיר (amniocentesis) או בדיקת סיסי שליה (CVS) — בהתאם לרמת הסיכון ולשבוע ההריון.",
       "rear_transparency_div_47": "כן - לעיתים ניתן לקבל הערכה ראשונית לגבי מין העובר כבר בבדיקת שקיפות עורפית, בעיקר לפי זווית ה־genital tubercle, אך חשוב לדעת שבשלב זה מדובר בהערכה בלבד ולא בקביעה ודאית.\n&nbsp;בשבועות 11-13+6&nbsp; איברי המין החיצוניים עדיין בשלבי התפתחות. לכן גם כאשר יש רמז לכיוון מסוים, רמת הדיוק תלויה מאוד בשבוע ההריון, בתנוחת העובר, באיכות ההדמיה וביכולת לראות את האזור בצורה ברורה.\n לרוב, ככל שמתקרבים לשבוע 13-14 ניתן לקבל הערכה מדויקת יותר, אך האישור הברור יותר ניתן בדרך כלל סקירת המערכות המוקדמת.",
       "rear_transparency_div_48": "ממצאי האולטרסאונד מתקבלים מידית במהלך הבדיקה עצמה. עם תוצאות הבדיקה ניגשים להשלמת הסקר הביוכימי במסגרת קופחת החולים המבטחת.",
@@ -3846,7 +3916,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_btn_34": "האם הבדיקה מבוצעת בגישה נרתיקית או בטנית?",
       "preliminary_review_btn_35": "כמה זמן נמשכת הבדיקה?",
       "preliminary_review_btn_36": "מה אם מתגלה ממצא?",
-      "preliminary_review_div_37": "בדיקת אולטרסאונד | שבועות 13–17",
+      "preliminary_review_div_37": "מרפאה פרטית ברעננה | שבועות 13-17",
       "preliminary_review_div_38": "לא. הסקירה המוקדמת אינה מחליפה את סקירת המערכות המאוחרת (שבועות 21-24). היא מהווה בדיקה משלימה המאפשרת הערכה מוקדמת יותר של מבנה העובר. מומלץ לבצע את שתי הסקירות לקבלת תמונה מלאה ומקיפה של בריאות העובר.",
       "preliminary_review_div_39": "תלוי בשבוע ההריון. בשבועות 13-15 נדרשת בדיקה בגישה נרתיקית. אחרי שבוע 16 לעיתים ניתן להסתפק בבדיקה בגישה בטנית.",
       "preliminary_review_div_40": "הבדיקה נמשכת בדרך כלל בין 45 ל-60 דקות, בהתאם לשיתוף הפעולה של העובר ומיקומו. ד\"ר חר\"ך מקדיש את הזמן הנדרש לבדיקה מקיפה ומדויקת, ומסביר את הממצאים בסיום הבדיקה.",
@@ -3861,7 +3931,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_nav_49": "סקירה מכוונת",
       "preliminary_review_nav_50": "אודות ד״ר רון חר\"ך",
       "preliminary_review_nav_51": "צור קשר",
-      "rear_transparency_link_26": "לקביעת תור ←",
+      "rear_transparency_link_26": "לתיאום שקיפות עורפית",
       "rear_transparency_link_27": "וואטסאפ",
       "rear_transparency_link_28": "שירותי המרפאה",
       "rear_transparency_link_29": "אודות ד״ר רון חר\"ך",
@@ -3883,7 +3953,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "contact_seo_og_description": "רוצים לקבוע סקירת מערכות פרטית ברעננה או בדיקת שקיפות עורפית? צרו קשר עם מרפאת Life Inside עוד היום ותיהנו מטיפול מהיר, אישי ומקצועי לאורך כל ההריון.",
       "legal_accessibility_div_44": "עדכון אחרון: 9.5.2026",
       "legal_accessibility_div_45": "רמת נגישות: AA (תקן ישראלי ת\"י 5568)",
-      "preliminary_review_link_22": "לקביעת תור ←",
+      "preliminary_review_link_22": "לתיאום סקירה מוקדמת בוואטסאפ",
       "preliminary_review_link_23": "לקביעת תור",
       "preliminary_review_link_24": "שירותי המרפאה",
       "preliminary_review_link_25": "אודות ד״ר רון חר\"ך",
@@ -3952,16 +4022,16 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_aria_label_67": "אינסטגרם",
       "rear_transparency_aria_label_68": "WhatsApp",
       "rear_transparency_aria_label_69": "WhatsApp",
-      "third_trimester_ultrasound_h1_1": "סקירה להערכת התפתחות העובר",
+      "third_trimester_ultrasound_h1_1": "סקירת מערכות שלישית",
       "third_trimester_ultrasound_h2_2": "מהי הסקירה השלישית?",
       "third_trimester_ultrasound_h2_3": "למי מומלצת הסקירה השלישית?",
       "third_trimester_ultrasound_h2_4": "שאלות נפוצות על הסקירה השלישית",
       "third_trimester_ultrasound_h2_5": "מוכנים לקבוע תור לסקירה השלישית?",
-      "third_trimester_ultrasound_h3_6": "סקירה שלישית היא בדיקת אולטרה־סאונד מתקדמת המתבצעת בדרך כלל בשליש השלישי להריון, לרוב סביב שבועות 30-34. מטרת הבדיקה היא להעריך את התפתחות העובר בשלב מתקדם יותר של ההריון, לאחר שהאיברים גדלו והתפתחו, ולזהות ממצאים שלא תמיד ניתן היה לראות בשלבים מוקדמים יותר. במהלך הבדיקה נבחנים מבנה העובר, גדילתו, כמות מי השפיר, מיקום השליה, תנועות העובר ולעיתים גם זרימות הדם בדופלר, בהתאם לצורך הקליני. תשומת לב מיוחדת ניתנת למערכות שיכולות להשתנות או להתבטא מאוחר יותר בהריון, כגון המוח, הכליות, מערכת העיכול, הלב והשלד. הסקירה השלישית אינה מחליפה את הסקירות הקודמות, אלא מהווה שכבת ביטחון נוספת - בדיקה שמאפשרת הסתכלות מחודשת ומדויקת על העובר בשלב שבו חלק מהממצאים עשויים להיות ברורים יותר.\n\nבמרפאה הבדיקה מתבצעת בגישה יסודית ואישית, תוך שימוש במכשור אולטרה־סאונד מתקדם המאפשר הדמיה איכותית וברורה, ומתן הסבר מפורט לאורך הבדיקה ולאחריה.",
+      "third_trimester_ultrasound_h3_6": "סקירה שלישית היא בדיקת אולטרה־סאונד מתקדמת המתבצעת בדרך כלל בשליש השלישי להריון, לרוב בשבועות 30-32; מועד אחר בהתאם לצורך ולהמלצה רפואית. מטרת הבדיקה היא להעריך את התפתחות העובר בשלב מתקדם יותר של ההריון, לאחר שהאיברים גדלו והתפתחו, ולזהות ממצאים שלא תמיד ניתן היה לראות בשלבים מוקדמים יותר. במהלך הבדיקה נבחנים מבנה העובר, גדילתו, כמות מי השפיר, מיקום השליה, תנועות העובר ולעיתים גם זרימות הדם בדופלר, בהתאם לצורך הקליני. תשומת לב מיוחדת ניתנת למערכות שיכולות להשתנות או להתבטא מאוחר יותר בהריון, כגון המוח, הכליות, מערכת העיכול, הלב והשלד. הסקירה השלישית אינה מחליפה את הסקירות הקודמות, אלא מהווה שכבת ביטחון נוספת - בדיקה שמאפשרת הסתכלות מחודשת ומדויקת על העובר בשלב שבו חלק מהממצאים עשויים להיות ברורים יותר.\n\nבמרפאה הבדיקה מתבצעת בגישה יסודית ואישית, תוך שימוש במכשור אולטרה־סאונד מתקדם המאפשר הדמיה איכותית וברורה, ומתן הסבר מפורט לאורך הבדיקה ולאחריה.",
       "third_trimester_ultrasound_h3_7": "למי מתאימה סקירה שלישית?&nbsp;הבדיקה מתאימה לנשים המעוניינות בהערכה נוספת ומעמיקה בשליש השלישי, וכן במצבים שבהם יש צורך במעקב אחר ממצא קודם, הערכת גדילה, חשד לשינוי בכמות מי השפיר, הריון בסיכון, או רצון לקבל תמונה עדכנית ומקיפה יותר לקראת המשך ההריון והלידה.",
       "third_trimester_ultrasound_h3_8": "ניווט מהיר",
       "third_trimester_ultrasound_h3_9": "יצירת קשר",
-      "third_trimester_ultrasound_p_10": "לקביעת תור ←",
+      "third_trimester_ultrasound_p_10": "לקביעת תור לסקירה שלישית בוואטסאפ",
       "third_trimester_ultrasound_p_11": "למה לבצע סקירה שלישית?&nbsp;כי גם לאחר סקירה מוקדמת ומאוחרת תקינות, יש מערכות וממצאים מסוימים שעשויים להתפתח או להתבטא רק בהמשך ההריון. סקירה שלישית מאפשרת להסתכל שוב , בזמן הנכון, בעין מקצועית, ובטכנולוגיה מתקדמת&nbsp; כדי להעניק להורים מידע נוסף וביטחון לקראת השלבים האחרונים של ההריון.",
       "third_trimester_ultrasound_p_12": "הסקירה השלישית מומלצת במיוחד לנשים הרות עם גורמי סיכון, אך ניתן לבצע אותה לכל אישה המעוניינת בהרגעה ומידע מקיף לקראת הלידה.",
       "third_trimester_ultrasound_p_13": "שאלות נפוצות",
@@ -4017,11 +4087,11 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "third_trimester_ultrasound_btn_41": "מה זה IUGR ואיך מטפלים בו?",
       "third_trimester_ultrasound_btn_42": "מה בדיוק בודק הדופלר?",
       "third_trimester_ultrasound_btn_43": "מתי מבוצעת הבדיקה בדיוק?",
-      "third_trimester_ultrasound_div_48": "סקירה שלישית | שבועות 30-32",
+      "third_trimester_ultrasound_div_48": "מרפאה פרטית ברעננה | שבועות 30-32",
       "third_trimester_ultrasound_div_49": "הסקירה השלישית אינה חובה לכל הנשים ההרות, אך מומלצת מאוד לנשים עם גורמי סיכון. עם זאת, נשים רבות בוחרות לבצע אותה גם ללא גורמי סיכון מיוחדים, כדי לקבל תמונה מלאה על מצב העובר לקראת הלידה ולהפיג חרדות. ד\"ר חר\"ך ממליץ לדון בנושא בביקור הריון שגרתי ולקבל החלטה מושכלת בהתאם לנסיבות האישיות.",
       "third_trimester_ultrasound_div_50": "IUGR (Intrauterine Growth Restriction) – עיכוב גדילה תוך-רחמי – הוא מצב שבו העובר אינו גדל בקצב הצפוי לשבוע ההריון. הגורמים יכולים להיות תפקוד לקוי של השלייה, מחלות אם, גורמים גנטיים ועוד. הטיפול תלוי בחומרת המצב ובגיל ההריון: מעקב מוגבר עם בדיקות דופלר תכופות ובמקרים חמורים – לידה מוקדמת מתוכננת. אבחון מוקדםע\"י הסקירה השלישית מאפשר תגובה מהירה ושמירה על בריאות העובר.",
       "third_trimester_ultrasound_div_51": "בדיקת דופלר (או כפי שקוראים לה \"זרימות\" ) מודדת את מהירות וכיוון זרימת הדם בכלי דם ספציפיים. בסקירה השלישית בודקים בעיקר: עורק הטבור – המשקף את תנגודת השלייה; עורק המוח האמצעי (MCA) המעיד על מצב העובר ויכולתו לשמור על זרימת דם למוח; ולעיתים גם ורידי הכבד. ערכים חריגים בדופלר יכולים להקדים שינויים בקצב הלב ולסייע בקבלת החלטות טיפוליות מוקדמות.",
-      "third_trimester_ultrasound_div_52": "הסקירה השלישית מבוצעת בדרך כלל בין שבוע 28 לשבוע 34 להריון. המועד המועדף הוא סביב שבועות 30–32, שכן בשלב זה ניתן לקבל מדידות מהימנות של גדילת העובר ועדיין יש זמן לפעול במידת הצורך. בנשים עם גורמי סיכון, ייתכנו בדיקות מעקב נוספות בתדירות גבוהה יותר, בהתאם להמלצת הרופא.",
+      "third_trimester_ultrasound_div_52": "הסקירה השלישית מבוצעת לרוב בשבועות 30-32 להריון. מועד אחר ייקבע בהתאם לצורך ולהמלצה רפואית. בשלב זה ניתן לקבל מדידות מהימנות של גדילת העובר ועדיין יש זמן לפעול במידת הצורך. בנשים עם גורמי סיכון, ייתכנו בדיקות מעקב נוספות בתדירות גבוהה יותר, בהתאם להמלצת הרופא.",
       "third_trimester_ultrasound_nav_53": "בית",
       "third_trimester_ultrasound_nav_54": "שירותי המרפאה",
       "third_trimester_ultrasound_nav_55": "בדיקת דופק ראשונה בהריון",
@@ -4045,7 +4115,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "first_pregnancy_ultrasound_link_37": "נגישות",
       "first_pregnancy_ultrasound_link_38": "נוצר באמצעות Zappy",
       "first_pregnancy_ultrasound_span_26": "[email protected]",
-      "third_trimester_ultrasound_link_29": "לקביעת תור ←",
+      "third_trimester_ultrasound_link_29": "לקביעת תור לסקירה שלישית בוואטסאפ",
       "third_trimester_ultrasound_link_30": "<i class=\"fab fa-whatsapp\" style=\"font-size: 1.2rem; margin-left: 8px;\"></i>לקביעת תור",
       "third_trimester_ultrasound_link_31": "שירותי המרפאה",
       "third_trimester_ultrasound_link_32": "אודות ד״ר רון חר\"ך",
@@ -4073,6 +4143,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "third_trimester_ultrasound_aria_label_72": "ווטסאפ",
       "third_trimester_ultrasound_aria_label_73": "ווטסאפ",
       "new_text_379_0": "<span><span><span><span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span></span>  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">",
+      "home_text_110_1": ": בדיקה ממוקדת לאיתור ממצא ספציפי או מעקב אחר חשד שעלה בסקירה קודמת&nbsp; כגון מוח, לב, כליות מערכת העיכול או גפיים",
       "new_text_316_0": "<input type=\"checkbox\" name=\"privacy_consent\" class=\"privacy-consent-checkbox\" required />\n            <span><span><span>\n            קראתי ואני מסכים/ה ל</span></span><a href=\"/terms\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">",
       "new_text_316_1": "</a> <span><span> ול</span></span><a href=\"/privacy\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">"
     }
@@ -4370,7 +4441,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "ecom_formFileUnsupported": "This file type is not supported",
       "ecom_formFileFailed": "Upload failed. Please try again.",
       "ecom_formFileRemove": "Remove file",
-      "home_h1_1": "&nbsp;Dr. Ron Harak",
+      "home_h1_1": "Dr. Ron Hark",
       "home_h1_2": "Dr. Ron Harak&nbsp;",
       "home_h1_3": "Precise medicine.",
       "home_h1_4": "Human presence.",
@@ -4389,9 +4460,9 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_p_32": "From the first meeting until birth – Life Inside Clinic offers a personalized examination pathway that combines advanced technology with a warm and humane approach. Every stage is designed to provide you with the information, confidence and peace of mind you deserve.",
       "home_p_33": "During the most sensitive stage of pregnancy, Dr. Charak accompanies you with precise examinations that confirm fetal development and enable early detection of&nbsp; abnormal findings.",
       "home_p_34": "The private anatomy scan in Raanana is performed using the most advanced ultrasound technology, with meticulous examination of all fetal body systems, including brain, heart, internal organs and limbs.",
-      "home_p_35": "In the third trimester, we continue to accompany you with targeted scans and close monitoring, especially in high-risk pregnancies, to ensure the normal development of the fetus ahead of delivery and to plan the ongoing follow-up according to the findings.",
+      "home_p_35": "In the third trimester, we continue to accompany you with targeted scans and close monitoring, especially in high-risk pregnancies, to assess fetal development and plan ongoing follow-up according to the findings.",
       "home_p_36": "Patient reviews",
-      "home_p_37": "Real experiences of our patients from our clinic in Raanana",
+      "home_p_37": "To all Google reviews",
       "home_p_38": "Chen A.",
       "home_p_39": "I wanted to share an excellent and particularly reassuring experience. We came to the examination with quite a few concerns, and left with a feeling of confidence and calm. Dr. Ron Harak is a very professional, thorough and precise physician, who dedicates real time to the examination and is meticulous in every detail. Beyond the impressive professionalism, he explains with great patience, answers every question calmly and at eye level, and gives the feeling that you are truly seen. We felt care, sensitivity and consideration throughout all the examinations he performed and this is not taken for granted. I warmly recommend to anyone looking for a thorough, humane and reassuring doctor during such a significant period. Thank you very much for professional and humane care alike.",
       "home_p_40": "Yehudit A.",
@@ -4408,28 +4479,34 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_p_51": "The Life Inside clinic in Ra'anana provides a fascinating glimpse into life before life and strives to provide every pregnant woman with an environment where the most advanced medical information is conveyed with clarity, sensitivity, and complete personal support.&nbsp;",
       "home_p_52": "Dr. Ron Harak explains the importance of early detection of fetal developmental disorders.",
       "home_p_53": "Read the full article ←",
-      "home_p_54": "The clinic uses the world's most advanced ultrasound equipment, enabling exceptionally high-level fetal diagnosis with outstanding imaging quality, clinical precision, and a personal and meticulous examination experience.",
+      "home_p_54": "The clinic uses the GE Voluson Expert 22, a device designed for advanced obstetric ultrasound imaging. The examination is performed thoroughly, with a personal explanation of the findings.",
       "home_p_55": "Every finding is explained in simple and understandable language. We believe that accurate information, conveyed with transparency and patience, reduces anxiety and enables you to make informed decisions throughout your pregnancy.",
       "home_p_56": "Pregnancy is a profound emotional journey. We are here not only as doctors, but as full partners on the journey from the first examination until birth, with accessibility, patience and personal attention to each couple.",
       "home_p_57": "We offer comprehensive and personal care for all stages of pregnancy and a fascinating glimpse into the life before life.&nbsp;&nbsp;Dr. Ron Harak will be happy to be at your service.",
       "home_p_58": "Dr. Ron Harak | Life Before Life",
       "home_p_59": "© 2026 Life Inside. All rights reserved.",
       "new_a_373": "",
+      "new_a_382": "Third Trimester Scan",
+      "new_a_383": "Fetal Heart Rate Test",
+      "new_a_384": "Nuchal Translucency Test",
+      "new_a_385": "Early Anatomy Scan",
+      "new_a_386": "Late Anatomy Scan",
+      "new_a_387": "To schedule by phone",
       "new_p_177": "<span>For more information about Dr. Harak</span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
       "new_p_187": "&nbsp;The",
       "new_p_188": "<span style=\"color: #ffffff !important\"><span></span>Specialist in Fetal Medicine and Pregnancy UltrasoundPersonal, professional and compassionate guidance throughout pregnancy&nbsp;&nbsp;From first heartbeat to birth - in the life before life.</span>",
       "new_p_192": "The scan is suitable for women who want additional and comprehensive assessment in the third trimester, as well as in situations where there is a need to follow up on a previous finding, assess growth, suspect changes in amniotic fluid levels, high-risk pregnancy, or desire to get an updated and more comprehensive picture towards the continuation of pregnancy and delivery.",
       "new_p_196": "Enter your paragraph text...",
-      "new_p_275": "Dr. Ron Harchak is married and father of two\nSenior physician and director of the Fetal Neurology Clinic at Rabin Medical Center - Beilinson.\nWith rich professional experience, extensive education and commitment to medical excellence",
+      "new_p_275": "Dr. Ron Har'ech is a senior physician and director of the Fetal Neurology Clinic at Rabin-Beilinson Medical Center. At his private practice in Ra'anana, he combines expertise in fetal diagnosis and obstetric ultrasound with clear explanations and a personal touch. Married and father of two.",
       "new_p_278": "Dr. Harhak is a distinguished graduate of the Joyce and Irving Goldman Medical School at Ben-Gurion University, and holds a master's degree in Health Systems Management from the Business School at Ben-Gurion University. In 2018, he completed his residency in Obstetrics and Gynecology at Soroka Hospital with highest honors, and subsequently deepened his expertise in obstetric and gynecological ultrasound as a senior physician at Hadassah Hospital in Jerusalem.",
-      "new_p_279": "In 2021-2023, Dr. Charak completed a clinical subspecialty fellowship in fetal medicine and obstetric ultrasound at the BCNatal Fetal Medicine research center&nbsp; in Barcelona, one of the world's leading centers in fetal medicine. This period allowed him to acquire advanced tools and techniques that place him at the forefront of medical innovation.",
+      "new_p_279": "Between 2021 and 2023, Dr. Har'el completed a clinical subspecialty fellowship in fetal medicine and obstetric ultrasound at the BCNatal center in Barcelona. During this training, he deepened his expertise in prenatal diagnosis and advanced imaging techniques.",
       "new_p_280": "Upon his return to Israel, he was appointed as a senior physician in the Fetal Neurology Unit at Beilinson Medical Center, and subsequently appointed as director of the Fetal Neurology Clinic. Concurrently, he established the Life Inside clinic in Ra'anana — a private clinic that brings the highest standards of global fetal medicine to full accessibility for Israeli patients.",
       "new_p_285": "Rabin-Beilinson Medical Center, Petah Tikva",
       "new_p_286": "Senior physician in the Imaging Unit for Obstetrics, Gynecology and Fetal Medicine at Rabin Medical Center - Beilinson&nbsp; and director of the Fetal Neurology Clinic at Beilinson Medical Center",
       "new_p_288": "Upon his return to Israel, Dr. Harhak was appointed as a senior physician in the Imaging Unit for Obstetrics, Gynecology and Fetal Medicine at Rabin Medical Center - Beilinson, where he leads the field of fetal neurology and manages the specialized clinic for treating complex cases related to the fetal brain.&nbsp;\n&nbsp;His areas of practice include:&nbsp;\n- Treatment of high-risk pregnancies\n- Prenatal diagnosis\nResearch on fetal anomalies, with emphasis on the fetal brain\nTargeted fetal brain scans&nbsp;&nbsp;",
       "new_p_289": "Dr. Harhak combines in his clinical and research work technical expertise alongside a humane and personal approach to patients. He strives to provide the most accurate and advanced treatment, while maintaining close and supportive contact with patients.\nWith a medical vision and constant pursuit of excellence, Dr. Harhak provides comprehensive and thorough care for every pregnant woman.",
       "new_p_290": "Upon his return to Israel, Dr. Charak was appointed as a senior physician in the Imaging Unit for Obstetrics, Gynecology and Fetal Medicine at Rabin Medical Center - Beilinson, where he leads the field of fetal neurology and manages the specialized clinic for treating complex cases related to the fetal brain. His areas of practice include among others&nbsp;&nbsp;\n- Treatment of high-risk pregnancies&nbsp;\n- Prenatal diagnosis&nbsp;&nbsp;\n- Research on fetal anomalies, with emphasis on the fetal brain&nbsp;\n- Targeted fetal brain scans&nbsp;",
-      "new_p_318": "&nbsp; Specialist in fetal medicine and pregnancy ultrasound.\n&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;\n<span style=\"color: #8ae6e6 !important\">&nbsp; Beit Mansour 1&nbsp; Ra'anana.</span>",
+      "new_p_318": "Specialist in fetal medicine and obstetric ultrasound.\nPrivate clinic at Beit Manzur, Ra'anana.",
       "new_p_319": "<span style=\"color: #f5f5dc !important\">Specialist in Fetal Medicine and Pregnancy Ultrasound&nbsp;\nPersonal, professional and compassionate care - from first heartbeat to birth&nbsp;\n\n</span>",
       "new_p_321": "<span><span>For more information about Dr. Charak</span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
       "new_p_322": "<span><span>For more information about Dr. Charak</span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
@@ -4447,14 +4524,17 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_p_345": "<span><span><span><span>For more information about Dr. Harhak</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
       "new_p_347": "<span><span><span><span>For more information about Dr. Harchak</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
       "new_p_349": "<span><span><span><span>For more information about Dr. Charak</span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
-      "new_p_353": "The examination takes place at our clinic on a private basis, and is not covered by health funds, but you can enjoy significant reimbursements&nbsp;",
+      "new_p_353": "The examinations at the clinic are conducted privately, without a direct arrangement with health funds. A reimbursement may be received depending on the type of examination, the insurance terms, and the remaining eligibility balance",
       "new_p_355": "Pregnancy Basket – Health Funds",
-      "new_p_359": "Important to know: The test itself is private and is not performed through the health fund. However, you may submit a reimbursement request through the supplemental insurance plans of the health funds (Maccabi Sheli, Clalit Mushlam, Leumit Kesef, and others) and receive generous reimbursements within the pregnancy benefits package.",
+      "new_p_359": "Some tests may be partially reimbursed under the supplementary insurance pregnancy package, subject to the health fund's terms, the type of test, and the remaining entitlement balance. It is recommended to check before scheduling an appointment.",
       "new_p_364": "Full Reimbursement – Up to 100%",
-      "new_p_368": "You may be eligible for a reimbursement for the examination, depending on the terms of your policy. It is recommended to check your personal policy ",
+      "new_p_368": "Depending on your policy terms, you may be eligible for reimbursement. It is recommended to check your eligibility in advance with your insurance company.",
       "new_p_372": "Want to know exactly how much you're entitled to?",
       "new_p_375": "<span><span><span><span><span>For more information about Dr. Ron  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">click here</a>",
       "new_p_377": "<span><span><span><span><span><span>For more information about Dr. Ron</span>  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">Click here</a>",
+      "new_p_390": "There is a possibility of eligibility for a financial reimbursement within the pregnancy basket of the supplementary insurance of your health fund, depending on the type of examination and the remaining eligibility.",
+      "new_p_391": "If you have private health insurance, you may be eligible for a financial reimbursement in accordance with the terms of your policy.",
+      "new_p_392": "It is recommended to check your eligibility with the insuring party before the examination.",
       "home_h3_10": "Senior physician and director of the Fetal Neurology Clinic at Rabin-Beilinson Medical Center, Dr. Harek combines international training with a humane, sensitive and precise approach - providing personal guidance to each patient, from the beginning of pregnancy until birth.",
       "home_h3_11": "Sub-specialization at BCNatal Barcelona",
       "home_h3_12": "Director of fetal neurology department at Beilinson",
@@ -4472,8 +4552,8 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_h2_191": "Who is third trimester screening suitable for?",
       "new_h2_195": "New Heading",
       "new_h2_317": "New Headline",
-      "new_h2_320": "&nbsp; Advanced fetal medicine. Personal care. Peace of mind.",
-      "new_h2_352": "Reimbursements – You Deserve Them!",
+      "new_h2_320": "Advanced Fetal Medicine & Anatomy Scans. Personal Care. Peace of Mind.",
+      "new_h2_352": "Financial Reimbursements Based on Eligibility",
       "new_h3_171": "<span style=\"color: #f5f5dc !important\">Specialist in Fetal Medicine and Obstetric Ultrasound&nbsp;</span>",
       "new_h3_173": "<span style=\"color: #f5f5dc !important\">Personal, professional and compassionate care throughout pregnancy&nbsp;&nbsp;</span>",
       "new_h3_175": "<span style=\"color: #f5f5dc !important\">From heartbeat to birth - the life before life.</span>",
@@ -4491,6 +4571,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "new_h3_287": "Areas of Expertise",
       "new_h3_354": "Supplemental Insurance: The Pregnancy Basket of Health Funds",
       "new_h3_363": "Private Health Insurance",
+      "new_h3_389": "Supplementary Insurance of Health Funds",
       "new_li_207": "Findings in the brain and central nervous system",
       "new_li_208": "<span style=\"background-color: rgba(201, 123, 99, 0.12);\"><span style=\"font-size: 0.93rem;\">Suspected brain hemorrhage</span></span>",
       "new_li_209": "Suspected infection with brain involvement",
@@ -4582,8 +4663,8 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "terms_p_28": "© 2026 Life Inside. All rights reserved.",
       "new_div_281": "<span class=\"about-profile-chip\" style>BCNatal Graduate</span>",
       "new_div_283": "2023–Present",
-      "new_div_356": "<span class=\"highlight-percent\">75%–80%</span>\n          <span class=\"highlight-label\">Reimbursement</span>",
-      "new_div_365": "<span class=\"highlight-percent\" style>Up to 80%</span>\n          <span class=\"highlight-label\">Reimbursement&nbsp;</span>",
+      "new_div_356": "Subject to eligibility",
+      "new_div_365": "According to the policy terms",
       "terms_h2_10": "9. Modification of Terms of Use",
       "terms_h2_11": "10. Service Termination",
       "terms_h2_12": "11. Applicable Law and Dispute Resolution",
@@ -4656,7 +4737,6 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_div_107": "Second trimester",
       "home_div_108": "Early Systems Survey: First Anatomical Assessment at 13-17 Weeks",
       "home_div_109": "Late systems scan: Detailed anatomical assessment at weeks 21–24,",
-      "home_div_110": "Targeted scan: A focused examination to detect a specific finding or follow up on a suspicion raised in a previous scan&nbsp; such as brain, heart, kidneys, digestive system or limbs",
       "home_div_111": "Third trimester",
       "home_div_112": "Third trimester scan – growth and development monitoring, detection of late findings (such as disorders in brain development, kidneys, skeletal system, etc.), assessment of growth, amniotic fluid volume, and placental function",
       "home_div_113": "Targeted scans and care for high-risk pregnancies, with personal and tailored follow-up for each patient with special findings.",
@@ -4669,14 +4749,14 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_div_120": "★★★★★",
       "home_div_121": "Within two weeks: two fetuses were diagnosed with a rare brain finding",
       "home_div_122": "As seen in the media mako | Health",
-      "home_link_80": "Schedule an appointment",
+      "home_link_80": "To schedule an appointment via WhatsApp",
       "home_link_81": "About Dr. Ron",
       "home_link_82": "Click here",
       "home_link_83": "Schedule an examination",
       "home_link_84": "Click here",
-      "home_link_85": "Real experiences of patients from our clinic in Ra'anana",
+      "home_link_85": "All Google reviews",
       "home_link_86": "Book an appointment now\n ←",
-      "home_link_87": "Within two weeks: Two fetuses diagnosed with a rare brain finding\n          \n          \n            \n              From the media\n              mako | Health\n            \n            \n            Dr. Ron Harak explains the importance of early detection of fetal developmental disorders.\n            \n              Read the full article\n              ←",
+      "home_link_87": "",
       "home_link_88": "Schedule an appointment",
       "home_link_89": "Clinic services",
       "home_link_90": "About Dr. Ron Harak",
@@ -4699,13 +4779,14 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_nav_132": "Contact Us",
       "home_span_78": "dr.roncharach@gmail.com",
       "new_span_183": "<span><h3 style><span style=\"color: #f5f5dc !important\">Specialist in Fetal Medicine and Pregnancy Ultrasound</span></h3><h3 style><span style=\"color: #f5f5dc !important\">Personal, professional and compassionate guidance throughout pregnancy&nbsp;&nbsp;</span></h3><h3 style><span style=\"color: #f5f5dc !important\">From first heartbeat to birth - in the life before life.</span></h3><p></p></span><p></p>",
-      "new_span_360": "Coverage within the pregnancy basket",
-      "new_span_361": "Simple submission via the website or app",
-      "new_span_362": "Reimbursement within 30 business days",
-      "new_span_369": "Full coverage subject to policy terms",
-      "new_span_370": "Direct refund to bank account",
+      "new_span_360": "Possible reimbursement within the pregnancy basket",
+      "new_span_361": "Eligibility check with the health fund",
+      "new_span_362": "Refund date according to the fund's terms",
+      "new_span_369": "The scope of coverage according to the policy terms",
+      "new_span_370": "The reimbursement method according to the insurance terms",
       "new_span_371": "Guidance and support throughout the reimbursement process",
       "new_span_381": "<span style=\"color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.2;\">@dr_roncharach</span> <span style=\"color: rgba(255,255,255,0.92); font-size: 0.95rem; line-height: 1.5;\">Follow us on Instagram – updates, content and videos from the clinic</span> <span style=\"display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 0.9rem; font-weight: 600; margin-top: 4px;\" direction=\"rtl\">Go to Instagram →</span>",
+      "new_span_388": "Click to add embed URL",
       "privacy_h1_1": "Privacy Policy",
       "privacy_h2_2": "1. Information Collection",
       "privacy_h2_3": "2. Use of Information",
@@ -4863,7 +4944,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "contact_label_65": "Email",
       "contact_label_66": "Phone",
       "contact_label_67": "Message",
-      "late_review_h1_1": "Late Review",
+      "late_review_h1_1": "Late Anatomy Scan",
       "late_review_h2_2": "What is the Late Anatomy Scan?",
       "late_review_h2_3": "Fetal Heart — Central Focus of the Scan",
       "late_review_h2_4": "Frequently Asked Questions",
@@ -4872,7 +4953,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "late_review_h3_7": "The examination includes assessment of the brain, heart, spine, face, limbs, kidneys, digestive system and additional organs. The scan enables identification of structural findings that may appear or become clearer only later in pregnancy.",
       "late_review_h3_8": "Additionally, it's possible to assess fetal growth, amniotic fluid volume, placental location and sometimes perform blood flow evaluation according to clinical need.",
       "late_review_h3_9": "Dr. Charak performs the scan with a professional, thorough and sensitive approach, using advanced ultrasound equipment that enables high-quality and clear imaging. During the examination, emphasis is placed on clear, patient and personalized explanation, to provide parents with a sense of confidence and complete understanding.",
-      "late_review_p_12": "To schedule appointment ←",
+      "late_review_p_12": "For scheduling a late review",
       "late_review_p_13": "Spotlight on Fetal Heart",
       "late_review_p_14": "Fetal heart assessment is one of the most complex and important challenges in the late systems review. Dr. Charak performs a comprehensive echocardiographic examination of the heart structure using advanced imaging techniques.",
       "late_review_p_15": "Contact Life Inside clinic in Raanana to schedule an appointment with Dr. Ron Charak. We are here to answer any question and provide you with peace of mind throughout pregnancy.",
@@ -4919,7 +5000,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "about_dr_ron_p_23": "Hadassah Medical Center, Jerusalem",
       "about_dr_ron_p_24": "Senior physician in delivery room, high-risk pregnancy department and obstetric and gynecological ultrasound unit",
       "about_dr_ron_p_25": "BCNatal Fetal Medicine, Barcelona, Spain",
-      "about_dr_ron_p_26": "In-depth clinical training at one of the world's leading centers for fetal medicine — acquiring advanced techniques and tools in fetal neurology, intrauterine surgeries, and diagnosis of fetal anomalies. This period places Dr. Harak at the forefront of medical innovation.",
+      "about_dr_ron_p_26": "Clinical training in fetal medicine, with an emphasis on fetal neurology, intrauterine surgeries, and diagnosis of fetal abnormalities.",
       "about_dr_ron_p_27": "Life Inside Clinic in Ra'anana",
       "about_dr_ron_p_28": "Dr. Ron Harak and the clinic staff will be happy to accompany you throughout the entire pregnancy — from the first examinations until birth. Contact us for personal and professional consultation for private anatomy scan in Ra'anana.",
       "about_dr_ron_p_29": "Dr. Ron Harak | Life Before Life",
@@ -4990,7 +5071,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "late_review_btn_41": "How long does the scan take?",
       "late_review_btn_42": "What if not all structures are visible?",
       "late_review_btn_43": "Is special preparation required for the scan?",
-      "late_review_div_49": "Ultrasound Examination | Weeks 21–24",
+      "late_review_div_49": "Private clinic in Ra'anana | Weeks 21-24",
       "late_review_div_50": "A complete late review typically takes about an hour. The duration of the examination depends on fetal position, amniotic fluid volume and complexity of findings. Dr. Charak ensures not to finish the examination until all structures are optimally visualized.",
       "late_review_div_51": "Sometimes, due to fetal position, abdominal structure or amniotic fluid volume, it's not possible to see all structures in one examination. In such cases, Dr. Charak will document which structures were not visible and schedule a complementary examination at no additional charge.",
       "late_review_div_52": "The late review does not require special preparation. There is no need to arrive with a full bladder. It is recommended to eat a light meal about an hour before the examination — sometimes fetal activity after eating helps obtain better images. It is advisable to arrive in comfortable clothing and bring previous examination findings and the pregnancy book.",
@@ -5098,7 +5179,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "home_aria_label_168": "Instagram",
       "home_aria_label_169": "WhatsApp",
       "home_aria_label_170": "WhatsApp",
-      "late_review_link_30": "To schedule appointment ←",
+      "late_review_link_30": "To schedule a late review",
       "late_review_link_31": "WhatsApp to schedule appointment",
       "late_review_link_32": "Clinic Services",
       "late_review_link_33": "About Dr. Ron Charak",
@@ -5298,7 +5379,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_h3_7": "Beyond measuring the translucency itself, the examination allows early assessment of gestational age, fetal heartbeat, number of fetuses, and sometimes also an initial impression of major anatomical structures. When the examination is performed by an experienced physician with advanced ultrasound equipment, significant information about pregnancy development can be obtained at an early stage.",
       "rear_transparency_h3_8": "Important to know: Nuchal translucency is a screening test - meaning it does not definitively diagnose a chromosomal problem, but rather assesses the level of risk. The final risk calculation is determined after completing the blood tests of the first trimester and second trimester biochemical screening. It is also possible to perform NIPT testing, genetic chip testing, exome&nbsp; or additional diagnostic tests.",
       "rear_transparency_h3_9": "At Dr. Harak's clinic, the nuchal translucency test is performed with a professional, calm and personal approach, using advanced ultrasound equipment and high accuracy, to provide parents with clear, reliable and reassuring information from the very beginning of the journey.",
-      "rear_transparency_p_13": "Schedule an appointment ←",
+      "rear_transparency_p_13": "For nuchal translucency scheduling",
       "rear_transparency_p_14": "The information about the scope and nature of the examination is based on accepted guidelines in the field of fetal medicine, including FMF and ACOG.",
       "rear_transparency_p_15": "The nuchal translucency test is not a diagnostic test — it assesses the risk level and is combined with additional findings and blood tests to create an accurate risk profile.",
       "rear_transparency_p_16": "Dr. Ron Hark — Life Inside. Professional, warm and accurate guidance throughout pregnancy. Contact us today to schedule your examination.",
@@ -5364,7 +5445,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "clinic_services_span_91": "Beit Manzur 1, Hanofer 2, Ra'anana, Israel",
       "clinic_services_span_92": "[email protected]",
       "legal_accessibility_p_9": "[business_name] is committed to making services accessible to the general public. We work to implement the Israeli standard \n            (SI 5568) guidelines based on WCAG 2.1 Level AA guidelines.",
-      "preliminary_review_h1_1": "Preliminary Review",
+      "preliminary_review_h1_1": "Early Anatomy Scan",
       "preliminary_review_h2_2": "What is the preliminary systems review?",
       "preliminary_review_h2_3": "Frequently Asked Questions",
       "preliminary_review_h2_4": "Ready to schedule an appointment for a preliminary review?",
@@ -5373,7 +5454,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_h3_7": "At the clinic, the review is performed with a thorough, sensitive and professional approach, using particularly advanced ultrasound equipment that enables high-quality and clear imaging of the fetus even in the early stages of pregnancy.",
       "preliminary_review_h3_8": "During the examination, emphasis is placed on clear explanation, complete transparency and answering questions, with understanding that this is a significant and exciting examination for the parents. The examination is suitable for women interested in an early, professional and comprehensive assessment of fetal structure and development.",
       "preliminary_review_h3_9": "Quick Navigation",
-      "preliminary_review_p_11": "Schedule an appointment ←",
+      "preliminary_review_p_11": "To schedule an early scan via WhatsApp",
       "preliminary_review_p_12": "Contact Life Inside clinic in Ra'anana to schedule an appointment with Dr. Ron Harel. We are here to answer any question and provide you with peace of mind throughout your pregnancy.",
       "preliminary_review_p_13": "Dr. Ron Harel | The Life Before Life",
       "preliminary_review_p_14": "© 2026 Life Inside. All rights reserved.",
@@ -5428,7 +5509,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_btn_38": "Is it possible to determine the fetal gender",
       "rear_transparency_btn_39": "When do we receive results?",
       "rear_transparency_btn_40": "Can nuchal translucency be combined with early screening?",
-      "rear_transparency_div_45": "Ultrasound Examination | Weeks 11.0–13.6",
+      "rear_transparency_div_45": "Private clinic in Ra'anana | Weeks 11+0 to 13+6",
       "rear_transparency_div_46": "A finding of high translucency is not a diagnosis, it indicates an increased risk that requires further investigation. Dr. Hark will guide you regarding the next steps: NIPT test, amniocentesis, or chorionic villus sampling (CVS) — according to the risk level and gestational week.",
       "rear_transparency_div_47": "Yes - sometimes it is possible to get an initial assessment regarding the fetal gender already during the nuchal translucency scan, mainly according to the angle of the genital tubercle, but it's important to know that at this stage this is only an assessment and not a definitive determination.\n&nbsp;At weeks 11-13+6&nbsp; the external genital organs are still in developmental stages. Therefore, even when there is a hint in a certain direction, the accuracy level depends greatly on the gestational week, fetal position, imaging quality and the ability to see the area clearly.\n Usually, as we approach week 13-14 it is possible to get a more accurate assessment, but clearer confirmation is usually given during the early anatomy scan.",
       "rear_transparency_div_48": "Ultrasound findings are received immediately during the examination itself. With the test results, we proceed to complete the biochemical screening within the framework of the insuring health fund.",
@@ -5485,7 +5566,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_btn_34": "Is the examination performed vaginally or abdominally?",
       "preliminary_review_btn_35": "How long does the examination take?",
       "preliminary_review_btn_36": "What if a finding is discovered?",
-      "preliminary_review_div_37": "Ultrasound Examination | Weeks 13–17",
+      "preliminary_review_div_37": "Private clinic in Ra'anana | Weeks 13-17",
       "preliminary_review_div_38": "No. The preliminary review does not replace the late systems review (weeks 21-24). It constitutes a complementary examination that allows earlier assessment of fetal structure. It is recommended to perform both reviews to obtain a complete and comprehensive picture of fetal health.",
       "preliminary_review_div_39": "Depends on the week of pregnancy. In weeks 13-15, a vaginal examination is required. After week 16, sometimes an abdominal examination may suffice.",
       "preliminary_review_div_40": "The examination usually lasts between 45-60 minutes, depending on the fetus's cooperation and position. Dr. Harel dedicates the time required for a comprehensive and accurate examination, and explains the findings at the end of the examination.",
@@ -5500,7 +5581,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "preliminary_review_nav_49": "Targeted Review",
       "preliminary_review_nav_50": "About Dr. Ron Harel",
       "preliminary_review_nav_51": "Contact",
-      "rear_transparency_link_26": "Schedule an appointment ←",
+      "rear_transparency_link_26": "For nuchal translucency scheduling",
       "rear_transparency_link_27": "WhatsApp",
       "rear_transparency_link_28": "Clinic Services",
       "rear_transparency_link_29": "About Dr. Ron Hark",
@@ -5522,7 +5603,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "contact_seo_og_description": "Want to schedule a private systems screening in Ra'anana or nuchal translucency test? Contact Life Inside clinic today and enjoy fast, personal and professional care throughout your pregnancy.",
       "legal_accessibility_div_44": "Last updated: 9.5.2026",
       "legal_accessibility_div_45": "Accessibility level: AA (Israeli Standard IS 5568)",
-      "preliminary_review_link_22": "Schedule an appointment ←",
+      "preliminary_review_link_22": "To schedule a preliminary review on WhatsApp",
       "preliminary_review_link_23": "Schedule an appointment",
       "preliminary_review_link_24": "Clinic Services",
       "preliminary_review_link_25": "About Dr. Ron Harel",
@@ -5591,16 +5672,16 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "rear_transparency_aria_label_67": "Instagram",
       "rear_transparency_aria_label_68": "WhatsApp",
       "rear_transparency_aria_label_69": "WhatsApp",
-      "third_trimester_ultrasound_h1_1": "Scan for Fetal Development Assessment",
+      "third_trimester_ultrasound_h1_1": "Third Trimester Ultrasound",
       "third_trimester_ultrasound_h2_2": "What is the Third Trimester Review?",
       "third_trimester_ultrasound_h2_3": "Who is the Third Trimester Review Recommended For?",
       "third_trimester_ultrasound_h2_4": "Frequently Asked Questions About the Third Trimester Review",
       "third_trimester_ultrasound_h2_5": "Ready to schedule an appointment for the third trimester scan?",
-      "third_trimester_ultrasound_h3_6": "The third trimester scan is an advanced ultrasound examination typically performed in the third trimester of pregnancy, usually around weeks 30-34. The purpose of the examination is to assess fetal development at a more advanced stage of pregnancy, after organs have grown and developed, and to identify findings that may not always have been visible in earlier stages. During the examination, fetal structure, growth, amniotic fluid volume, placental position, fetal movements, and sometimes Doppler blood flow are assessed according to clinical need. Special attention is given to systems that may change or manifest later in pregnancy, such as the brain, kidneys, digestive system, heart, and skeleton. The third trimester scan does not replace previous scans, but serves as an additional layer of security - an examination that allows a renewed and precise look at the fetus at a stage where some findings may be clearer.\n\nAt the clinic, the examination is performed with a thorough and personal approach, using advanced ultrasound equipment that enables high-quality and clear imaging, with detailed explanations provided throughout and after the examination.",
+      "third_trimester_ultrasound_h3_6": "The third trimester scan is an advanced ultrasound examination typically performed in the third trimester of pregnancy, usually between weeks 30–32, or at another time based on clinical need and medical recommendation. The purpose of the scan is to assess fetal development at a more advanced stage of pregnancy, after the organs have grown and matured, and to identify findings that may not always have been visible at earlier stages. During the examination, the fetal structure, growth, amniotic fluid volume, placental position, fetal movements, and in some cases Doppler blood flow studies are evaluated, according to clinical need. Special attention is given to systems that may change or manifest later in pregnancy, such as the brain, kidneys, digestive system, heart, and skeleton. The third trimester scan does not replace previous scans, but rather serves as an additional layer of reassurance — an examination that allows for a renewed and precise look at the fetus at a stage when some findings may be more clearly defined.\n\nAt the clinic, the examination is performed with a thorough and personalized approach, using advanced ultrasound equipment that enables high-quality, clear imaging, along with detailed explanations provided throughout and after the scan.",
       "third_trimester_ultrasound_h3_7": "Who is the third trimester scan suitable for?&nbsp;The examination is suitable for women who want an additional and comprehensive assessment in the third trimester, as well as in situations where there is a need to follow up on a previous finding, assess growth, suspect changes in amniotic fluid levels, high-risk pregnancy, or desire to get an updated and more comprehensive picture towards the continuation of pregnancy and delivery.",
       "third_trimester_ultrasound_h3_8": "Quick Navigation",
       "third_trimester_ultrasound_h3_9": "Contact",
-      "third_trimester_ultrasound_p_10": "To schedule an appointment ←",
+      "third_trimester_ultrasound_p_10": "To schedule a third trimester scan via WhatsApp",
       "third_trimester_ultrasound_p_11": "Why perform a third trimester scan?&nbsp;Because even after normal early and late scans, there are certain systems and findings that may develop or manifest only later in pregnancy. A third trimester scan allows us to look again, at the right time, with a professional eye, and with advanced technology&nbsp; to provide parents with additional information and confidence towards the final stages of pregnancy.",
       "third_trimester_ultrasound_p_12": "The third trimester review is especially recommended for pregnant women with risk factors, but can be performed for any woman interested in reassurance and comprehensive information before delivery.",
       "third_trimester_ultrasound_p_13": "Frequently Asked Questions",
@@ -5656,11 +5737,11 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "third_trimester_ultrasound_btn_41": "What is IUGR and how is it treated?",
       "third_trimester_ultrasound_btn_42": "What exactly does the Doppler check?",
       "third_trimester_ultrasound_btn_43": "When exactly is the examination performed?",
-      "third_trimester_ultrasound_div_48": "Third Trimester Scan | Weeks 30-32",
+      "third_trimester_ultrasound_div_48": "Private clinic in Ra'anana | Weeks 30-32",
       "third_trimester_ultrasound_div_49": "The third trimester scan is not mandatory for all pregnant women, but is highly recommended for women with risk factors. However, many women choose to perform it even without special risk factors, to get a complete picture of the fetus's condition before delivery and to alleviate anxieties. Dr. Hark recommends discussing the matter during a routine pregnancy visit and making an informed decision according to personal circumstances.",
       "third_trimester_ultrasound_div_50": "IUGR (Intrauterine Growth Restriction) – intrauterine growth restriction – is a condition where the fetus is not growing at the expected rate for the gestational week. The causes can include poor placental function, maternal diseases, genetic factors, and more. Treatment depends on the severity of the condition and gestational age: increased monitoring with frequent Doppler tests and in severe cases – planned early delivery. Early diagnosis through the third trimester scan enables rapid response and preservation of fetal health.",
       "third_trimester_ultrasound_div_51": "Doppler examination (or as it's called \"flows\") measures the speed and direction of blood flow in specific blood vessels. In the third trimester scan, we mainly examine: the umbilical artery – which reflects placental resistance; the middle cerebral artery (MCA) which indicates the fetal condition and its ability to maintain blood flow to the brain; and sometimes also the liver veins. Abnormal Doppler values can precede changes in heart rate and assist in making early treatment decisions.",
-      "third_trimester_ultrasound_div_52": "The third trimester scan is usually performed between week 28 and week 34 of pregnancy. The preferred timing is around weeks 30–32, as at this stage reliable measurements of fetal growth can be obtained and there is still time to act if necessary. In women with risk factors, additional follow-up examinations may be performed at higher frequency, according to the doctor's recommendation.",
+      "third_trimester_ultrasound_div_52": "The third trimester scan is typically performed between weeks 30–32 of pregnancy. A different date will be scheduled based on need and medical recommendation. At this stage, reliable measurements of fetal growth can be obtained, and there is still time to act if necessary. In women with risk factors, additional follow-up scans may be performed more frequently, in accordance with the doctor's recommendation.",
       "third_trimester_ultrasound_nav_53": "Home",
       "third_trimester_ultrasound_nav_54": "Clinic Services",
       "third_trimester_ultrasound_nav_55": "First Pregnancy Pulse Check",
@@ -5684,7 +5765,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "first_pregnancy_ultrasound_link_37": "Accessibility",
       "first_pregnancy_ultrasound_link_38": "Created with Zappy",
       "first_pregnancy_ultrasound_span_26": "[email protected]",
-      "third_trimester_ultrasound_link_29": "To schedule an appointment ←",
+      "third_trimester_ultrasound_link_29": "To schedule a third trimester ultrasound via WhatsApp",
       "third_trimester_ultrasound_link_30": "Schedule Appointment",
       "third_trimester_ultrasound_link_31": "Clinic Services",
       "third_trimester_ultrasound_link_32": "About Dr. Ron Charak",
@@ -5712,6 +5793,7 @@ body:has(.zappy-announcement-bar) .navbar:not(.zappy-catalog-menu):not(.mobile-s
       "third_trimester_ultrasound_aria_label_72": "WhatsApp",
       "third_trimester_ultrasound_aria_label_73": "WhatsApp",
       "new_text_379_0": "<span><span><span><span><span><span><span>For more information about Dr. Har'el</span></span>  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">",
+      "home_text_110_1": ": A focused examination to detect a specific finding or follow up on a suspicion raised in a previous scan&nbsp; such as brain, heart, kidneys, digestive system or limbs",
       "new_text_316_0": "<input type=\"checkbox\" name=\"privacy_consent\" class=\"privacy-consent-checkbox\" required />\n            <span><span><span>\n            I have read and agree to the </span></span><a href=\"/terms\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">",
       "new_text_316_1": "</a> <span><span> and </span></span><a href=\"/privacy\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">"
     }
