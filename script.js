@@ -1501,226 +1501,6 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:35a5c60c2e06 */
 
-/* ZAPPY_CUSTOM_JS_START:31909f1aa39a */
-(function () {
-  function __zappyCustomInit() {
-    try {
-(function () {
-  if (window.__zappyEnTranslationFix) return;
-  window.__zappyEnTranslationFix = true;
-
-  var BLOCKED_CONTEXTS = ['.footer-social', '.whatsapp-float', 'script', 'style'];
-
-  // Ordered text replacements (case-insensitive). Order matters: run more
-  // specific / longer phrases first so they aren't partially rewritten by a
-  // broader rule. All non-regressive (each source fragment maps to a
-  // distinct, terminologically-correct target).
-  var regexRules = [
-    // Only 'the review' string on the preliminary-review page means 'the scan'.
-    { pathTest: /\/preliminary-review/i,
-      find: /\bthe review\b/gi, replace: 'the scan' },
-
-    { find: /\bpreliminary systems reviews?\b/gi, replace: 'early anatomy scans' },
-    { find: /\bpreliminary systems review\b/gi, replace: 'early anatomy scan' },
-    { find: /\bpreliminary review(s)?\b/gi, replace: 'early anatomy scan' },
-    { find: /\bearly scan(s)?\b/gi, replace: 'early anatomy scan' },
-
-    { find: /\blate systems review(s)?\b/gi, replace: 'second-trimester anatomy scan' },
-    { find: /\blate(r)? review(s)?\b/gi, replace: 'second-trimester anatomy scan' },
-    { find: /\blate scan(s)?\b/gi, replace: 'second-trimester anatomy scan' },
-    { find: /\blate anatomy scan(s)?\b/gi, replace: 'second-trimester anatomy scan' },
-
-    { find: /\bthird trimester review(s)?\b/gi, replace: 'third-trimester scan' },
-
-    { find: /\btargeted review(s)?\b/gi, replace: 'Targeted Ultrasound Scan' },
-
-    { find: /\bsystems screening\b/gi, replace: 'fetal anatomy scan' },
-    { find: /\bsystem reviews?\b/gi, replace: 'fetal anatomy scan' },
-    { find: /\bsystem survey(s)?\b/gi, replace: 'fetal anatomy scan' },
-
-    { find: /\bfirst pregnancy heartbeat check(s)?\b/gi, replace: 'Early Pregnancy Ultrasound' },
-    { find: /\bfetal heart rate test(s)?\b/gi, replace: 'Early Pregnancy Ultrasound' },
-
-    { find: /\bgenetic chip test(ing)?\b/gi, replace: 'chromosomal microarray testing' },
-
-    { find: /\bnift testing\b/gi, replace: 'NIPT' },
-
-    { find: /\bexome or\b/gi, replace: 'exome sequencing or' }
-  ];
-
-  // Remaining Hebrew labels on /en/targeted-review (exact text of the brain tab).
-  var exactRules = [
-    { pathTest: /\/targeted-review/i, from: 'חשד לדימום מוחי', to: 'Suspected intracranial hemorrhage' },
-    { pathTest: /\/targeted-review/i, from: 'חשד לזיהום עם מעורבות מוחית', to: 'Suspected infection involving the fetal brain' },
-    { pathTest: /\/targeted-review/i, from: 'הרחבת חדרי מוח', to: 'Ventriculomegaly' },
-    { pathTest: /\/targeted-review/i, from: 'דימומים במוח העובר', to: 'Fetal intracranial hemorrhage' },
-    { pathTest: /\/targeted-review/i, from: 'הפרעות התפתחות בגומה האחורית', to: 'Posterior fossa anomalies' },
-    { pathTest: /\/targeted-review/i, from: 'ציסטות מוחיות', to: 'Brain cysts' },
-    { pathTest: /\/targeted-review/i, from: 'הפרעות במבנה הקורפוס קלוזום', to: 'Corpus callosum anomalies' }
-  ];
-
-  function isEnglishPath() {
-    try {
-      var p = window.location.pathname || '/';
-      if (/^\/api\/website\/preview/i.test(p)) {
-        var q = new URLSearchParams(window.location.search).get('lang');
-        return q ? String(q).toLowerCase() === 'en' : false;
-      }
-      return /^\/en(?:\/|$)/i.test(p);
-    } catch (e) { return false; }
-  }
-
-  function isBlocked(el) {
-    for (var i = 0; i < BLOCKED_CONTEXTS.length; i++) {
-      if (el.closest && el.closest(BLOCKED_CONTEXTS[i])) return true;
-    }
-    return false;
-  }
-
-  // Case-insensitive replacement that preserves the original text's casing.
-  function replacePreservingCase(text, findRe, replacement) {
-    return text.replace(findRe, function (match) {
-      var lower = replacement.toLowerCase(), upper = replacement.toUpperCase();
-      if (match === match.toUpperCase()) return upper;
-      if (match === match.toLowerCase()) return lower;
-      if (match[0] === match[0].toUpperCase() && match.slice(1) === match.slice(1).toLowerCase()) {
-        return lower.charAt(0).toUpperCase() + lower.slice(1);
-      }
-      return lower;
-    });
-  }
-
-  function applyRegexRules(s) {
-    for (var i = 0; i < regexRules.length; i++) {
-      var r = regexRules[i];
-      if (r.pathTest && !r.pathTest.test(window.location.pathname)) continue;
-      s = replacePreservingCase(s, r.find, r.replace);
-    }
-    return s;
-  }
-
-  function applyExactRules(s) {
-    for (var i = 0; i < exactRules.length; i++) {
-      var r = exactRules[i];
-      if (r.pathTest && !r.pathTest.test(window.location.pathname)) continue;
-      var idx = s.indexOf(r.from);
-      while (idx !== -1) {
-        s = s.slice(0, idx) + r.to + s.slice(idx + r.from.length);
-        idx = s.indexOf(r.from, idx + r.to.length);
-      }
-    }
-    return s;
-  }
-
-  function rewriteValue(val) {
-    if (typeof val !== 'string') return val;
-    return applyExactRules(applyRegexRules(val));
-  }
-
-  function processTextNode(node, seen) {
-    if (isBlocked(node.parentNode)) return;
-    var orig = node.nodeValue;
-    if (!orig || !orig.trim()) return;
-    var next = rewriteValue(orig);
-    if (next !== orig) {
-      var key = (node.parentNode && node.parentNode.getAttribute) ? node.parentNode.getAttribute('data-i18n') : null;
-      if (key && seen[key]) return; // preserve a fixed element's current (already-corrected) copy
-      node.nodeValue = next;
-      if (key) seen[key] = true;
-    }
-  }
-
-  function scrubTextNodes(root) {
-    var seen = {};
-    // Skip script/style; walk the tree and touch text nodes + the document title.
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        var tag = n.parentNode && n.parentNode.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var node;
-    while ((node = walker.nextNode())) {
-      processTextNode(node, seen);
-    }
-    // Document title (includes ", no meta descriptions / reviewer wording")
-    var t = document.querySelector('title');
-    if (t) {
-      var nt = rewriteValue(t.textContent);
-      if (nt !== t.textContent) t.textContent = nt;
-    }
-  }
-
-  function scrubAttributes(root) {
-    var nodes = root.querySelectorAll('[alt],[aria-label],[title],[content]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (isBlocked(el)) continue;
-      ['alt', 'aria-label', 'title', 'content'].forEach(function (attr) {
-        if (el.hasAttribute(attr)) {
-          var v = rewriteValue(el.getAttribute(attr));
-          if (v !== el.getAttribute(attr)) el.setAttribute(attr, v);
-        }
-      });
-    }
-    // meta description (og/general) + twitter description
-    var metas = root.querySelectorAll('meta');
-    for (var m = 0; m < metas.length; m++) {
-      var meta = metas[m];
-      var n = (meta.getAttribute('name') || meta.getAttribute('property') || '').toLowerCase();
-      if (n === 'description' || n === 'og:description' || n === 'twitter:description') {
-        var c = meta.getAttribute('content');
-        if (c) {
-          var nc = rewriteValue(c);
-          if (nc !== c) meta.setAttribute('content', nc);
-        }
-      }
-    }
-  }
-
-  function run() {
-    if (!isEnglishPath()) return;
-    scrubTextNodes(document.body || document);
-    scrubAttributes(document);
-  }
-
-  function schedule(beforeReady) {
-    try {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
-      } else {
-        run();
-      }
-    } catch (e) {}
-  }
-
-  schedule();
-
-  var attempts = 0;
-  var maxAttempts = 10;
-  var iv = setInterval(function () {
-    attempts++;
-    if (attempts > maxAttempts) { clearInterval(iv); return; }
-    if (isEnglishPath()) {
-      run();
-      if (attempts >= 3) clearInterval(iv);
-    }
-  }, 500);
-})();
-    } catch (e) {
-      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
-  } else {
-    __zappyCustomInit();
-  }
-})();
-/* ZAPPY_CUSTOM_JS_END:31909f1aa39a */
-
 /* ZAPPY_CUSTOM_JS_START:4f0af8a3c6e4 */
 (function () {
   function __zappyCustomInit() {
@@ -1790,6 +1570,203 @@ window.onload = function() {
   }
 })();
 /* ZAPPY_CUSTOM_JS_END:4f0af8a3c6e4 */
+
+/* ZAPPY_CUSTOM_JS_START:573401861dea */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  // /en ONLY translation + name corrections. Idempotent, no mutation loops.
+  if (window.__zappyEnCorrection) return;
+  window.__zappyEnCorrection = true;
+
+  function isEnglishPath() {
+    try {
+      var p = (window.location.pathname || '');
+      if (/^\/en(\/|$)/i.test(p)) return true;
+      // runtime i18n (preview) may use html lang + query param without /en path
+      var z = window.zappyI18n;
+      if (z && (z.language === 'en' || (z.getCurrentLanguage && z.getCurrentLanguage() === 'en'))) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  // inequality-guarded writers
+  function setTitle(t) { try { if (document.title !== t) document.title = t; } catch (e) {} }
+  function setText(el, v) {
+    try {
+      if (!el) return;
+      if (el.nodeType === 3) { if (el.nodeValue !== v) el.nodeValue = v; }
+      else if (el.textContent !== v) el.textContent = v;
+    } catch (e) {}
+  }
+  function setAttr(el, n, v) { try { if (el && el.getAttribute(n) !== v) el.setAttribute(n, v); } catch (e) {} }
+
+  var HEB = /[\u0590-\u05FF]/;
+
+  function stripHebTail(s) {
+    var i = s.search(HEB);
+    return i === -1 ? s : s.slice(0, i);
+  }
+
+  // full node value / substring replacements (case-insensitive, plural-aware)
+  function fixText(s) {
+    if (typeof s !== 'string') return s;
+    var out = s;
+    var r = [
+      [/\bpreliminary systems? reviews?\b/gi, 'early anatomy scan'],
+      [/\bpreliminary reviews?\b/gi, 'early anatomy scan'],
+      [/\bearly scan\b/gi, 'early anatomy scan'],
+      [/\blate(r)? systems? reviews?\b/gi, 'second-trimester anatomy scan'],
+      [/\blate(r)? reviews?\b/gi, 'second-trimester anatomy scan'],
+      [/\blate scan\b/gi, 'second-trimester anatomy scan'],
+      [/\blate anatomy scan\b/gi, 'second-trimester anatomy scan'],
+      [/\bthird trimester reviews?\b/gi, 'third-trimester scan'],
+      [/\btargeted reviews?\b/gi, 'Targeted Ultrasound Scan'],
+      [/\bsystems? surveys?\b/gi, 'fetal anatomy scan'],
+      [/\bsystem reviews\b/gi, 'fetal anatomy scan'],
+      [/\bsystems screening\b/gi, 'fetal anatomy scan'],
+      [/\bfirst pregnancy heartbeat check\b/gi, 'Early Pregnancy Ultrasound'],
+      [/\bfetal heart rate test\b/gi, 'Early Pregnancy Ultrasound'],
+      [/\bgenetic chip test(ing)?\b/gi, 'chromosomal microarray testing'],
+      [/\bNIPT testing\b/gi, 'NIPT'],
+      [/\bexome or\b/gi, 'exome sequencing or'],
+      [/\bfetal neurology clinic\b/gi, 'Fetal Brain Clinic']
+    ];
+    for (var i = 0; i < r.length; i++) {
+      out = out.replace(r[i][0], r[i][1]);
+    }
+    return out;
+  }
+
+  var exactText = {
+    'חשד לדימום מוחי': 'Suspected intracranial hemorrhage',
+    'חשד לזיהום עם מעורבות מוחית': 'Suspected infection involving the fetal brain',
+    'הרחבת חדרי מוח': 'Ventriculomegaly',
+    'דימומים במוח העובר': 'Fetal intracranial hemorrhage',
+    'הפרעות התפתחות בגומה האחורית': 'Posterior fossa anomalies',
+    'ציסטות מוחיות': 'Brain cysts',
+    'הפרעות במבנה הקורפוס קלוזום': 'Corpus callosum anomalies',
+    '5 כוכבים': '5 stars',
+    'ד״ר רון חר״ך – סמל המרפאה': 'Dr. Ron Charach – Clinic logo',
+    'ד"ר רון חר"ך – סמל המרפאה': 'Dr. Ron Charach – Clinic logo',
+    'Life Inside מרפאה - בדיקת אולטרסאונד': 'Life Inside Clinic – Ultrasound examination',
+    'Life Inside מרפאה – בדיקת אולטרסאונד': 'Life Inside Clinic – Ultrasound examination'
+  };
+
+  // full-node prefix rule (replaces the WHOLE text node)
+  function applyFullNodeRules(text) {
+    var s = (text == null) ? '' : String(text);
+    if (s.indexOf('לאיתור סיכון') === 0) {
+      return 'To assess the risk of chromosomal abnormalities.';
+    }
+    return s;
+  }
+
+  function processNode(el) {
+    if (el.nodeType === 3) {
+      // text node: full-node prefix rule first, then substring fixes
+      var raw = el.nodeValue || '';
+      if (raw.indexOf('לאיתור סיכון') === 0) {
+        setText(el, 'To assess the risk of chromosomal abnormalities.');
+        return;
+      }
+      var fixed = fixText(raw);
+      if (fixed !== raw) setText(el, fixed);
+      return;
+    }
+    if (el.nodeType !== 1) return;
+    // skip scripts/styles
+    var tag = (el.tagName || '').toLowerCase();
+    if (tag === 'script' || tag === 'style' || tag === 'noscript') return;
+
+    // attribute corrections (alt/aria/title/placeholder)
+    if (el.hasAttribute && el.hasAttribute('alt')) {
+      var a = el.getAttribute('alt');
+      var av = exactText[a] || fixText(a);
+      if (av !== a) setAttr(el, 'alt', av);
+    }
+    if (el.getAttribute && el.getAttribute('aria-label')) {
+      var ar = el.getAttribute('aria-label');
+      var arv = exactText[ar] || fixText(ar);
+      if (arv !== ar) setAttr(el, 'aria-label', arv);
+    }
+
+    var children = el.childNodes;
+    for (var i = 0; i < children.length; i++) processNode(children[i]);
+  }
+
+  function scrubSpans(root) {
+    // remove Hebrew tails from spans containing these phrases
+    var spans = (root.querySelectorAll ? root.querySelectorAll('span') : []);
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      var t = sp.textContent;
+      if (!t) continue;
+      if (t.indexOf('Initial fetal anatomy assessment') !== -1 ||
+          t.indexOf('Detailed fetal anatomy assessment') !== -1 ||
+          t.indexOf('Assessment of fetal growth, amniotic fluid volume') !== -1) {
+        var stripped = stripHebTail(t);
+        if (stripped !== t) setText(sp, stripped);
+      }
+    }
+  }
+
+  function fixTitles() {
+    var p = window.location.pathname || '';
+    // Home title assignment runs ONLY on /en or /en/ — never other pages.
+    if (/^\/en\/?$/.test(p)) {
+      // home keeps its own i18n/SEO title (no override)
+      return;
+    }
+    if (/^\/en\/about-dr-ron/.test(p)) setTitle('About Dr. Ron Charach');
+    else if (/^\/en\/contact/.test(p)) setTitle('Contact Dr. Ron Charach | Life Inside');
+    // other /en pages keep their own titles
+  }
+
+  function run() {
+    if (!isEnglishPath()) return;
+    fixTitles();
+    var root = document.body || document.documentElement;
+    // walk text nodes
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      processNode(node);
+    }
+    // also attributes on elements (alt/aria) via element walk
+    var els = root.querySelectorAll ? root.querySelectorAll('[alt],[aria-label]') : [];
+    for (var i = 0; i < els.length; i++) processNode(els[i]);
+    scrubSpans(root);
+  }
+
+  function init() {
+    run();
+    // Re-run after async Zappy i18n loads (bounded, no infinite loop)
+    var n = 0;
+    var iv = setInterval(function () {
+      run();
+      if (++n >= 10) clearInterval(iv);
+    }, 500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:573401861dea */
 
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
