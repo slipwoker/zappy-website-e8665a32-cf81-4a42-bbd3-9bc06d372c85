@@ -1768,6 +1768,339 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:573401861dea */
 
+/* ZAPPY_CUSTOM_JS_START:a818dc09ea06 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  if (window.__zappyEnFinish) return;
+  window.__zappyEnFinish = true;
+
+  function isEnglish() {
+    try {
+      if (/^\/en(\/|$)/i.test(window.location.pathname || '')) return true;
+      var z = window.zappyI18n;
+      if (z && (z.language === 'en' || (z.getCurrentLanguage && z.getCurrentLanguage() === 'en'))) return true;
+      if ((document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function safeText(el, v) {
+    try {
+      if (!el || v == null) return;
+      if (el.nodeType === 3) { if (el.nodeValue !== v) el.nodeValue = v; }
+      else if (el.textContent !== v) el.textContent = v;
+    } catch (e) {}
+  }
+  function safeAttr(el, n, v) { try { if (el && v != null && el.getAttribute(n) !== v) el.setAttribute(n, v); } catch (e) {} }
+  function safeTitle(v) { try { if (v != null && document.title !== v) document.title = v; } catch (e) {} }
+
+  var HEB = /[\u0590-\u05FF]/;
+
+  // ordered substring corrections (case-insensitive)
+  var subs = [
+    [/\bdr\.?\s*ha?r?el\b/gi, 'Dr. Charach'],
+    [/dr\.?\s*ron\s*har[ea]?['\u2019\u2018\u02BC]?ch\b/gi, 'Dr. Ron Charach'],
+    [/\ba\s+early anatomy scan\b/gi, 'an early anatomy scan'],
+    [/\bearly anatomy scans\s+is\b/gi, 'early anatomy scan is'],
+    [/\bsystem surveys\b/gi, 'fetal anatomy scans'],
+    [/\bsystems survey\b/gi, 'fetal anatomy scan'],
+    [/\bthird trimester screening\b/gi, 'a third-trimester scan'],
+    [/\bfetal neurology clinic\b/gi, 'Fetal Brain Clinic'],
+    [/\btargeted ultrasound scan\b/g, 'Targeted Ultrasound Scan'],
+    [/\bsecond[- ]trimester anatomy scan\b/gi, 'Second-Trimester Anatomy Scan']
+  ];
+
+  var exactAttr = {
+    '5 כוכבים': '5 stars',
+    'ד״ר רון חר״ך – סמל המרפאה': 'Dr. Ron Charach – Clinic logo',
+    'ד"ר רון חר"ך – סמל המרפאה': 'Dr. Ron Charach – Clinic logo',
+    'Life Inside מרפאה - בדיקת אולטרסאונד': 'Life Inside Clinic – Ultrasound examination',
+    'Life Inside מרפאה – בדיקת אולטרסאונד': 'Life Inside Clinic – Ultrasound examination'
+  };
+  var logoAltRx = /ד["״]?ר\s*רון\s*חר["״]?[ך]].*סמל\s*המרפאה/; // fallback pattern
+
+  // legal-page placeholders + word translations
+  var placeholders = {
+    '[business_name]': 'Life Inside',
+    '[business_email]': 'dr.roncharach@gmail.com',
+    '[business_phone]': '055-3111246',
+    '[business_address]': 'Beit Manzur 1, 2 HaNofer Street, Ra\u2019anana, Israel',
+    'www.company.com': 'drcharach.co.il',
+    'אימייל': 'Email',
+    'טלפון': 'Phone'
+  };
+  var phKeys = Object.keys(placeholders);
+
+  function isLegalPage() {
+    try {
+      var p = (window.location.pathname || '');
+      return /\/en\/?(privacy|terms|accessibility)\/?$/i.test(p);
+    } catch (e) { return false; }
+  }
+
+  function applySubs(s) {
+    if (typeof s !== 'string') return s;
+    var out = s;
+    for (var i = 0; i < subs.length; i++) out = out.replace(subs[i][0], subs[i][1]);
+    return out;
+  }
+
+  function applyText(s, legal) {
+    if (typeof s !== 'string') return s;
+    var out = s;
+    // placeholder / word substitutions apply on legal pages (and generally English placeholders)
+    if (legal) {
+      for (var i = 0; i < phKeys.length; i++) {
+        var k = phKeys[i];
+        if (out.indexOf(k) !== -1) out = out.split(k).join(placeholders[k]);
+      }
+    }
+    return applySubs(out);
+  }
+
+  function processTextNode(node, legal) {
+    var raw = node.nodeValue || '';
+    var fixed = applyText(raw, legal);
+    if (fixed !== raw) safeText(node, fixed);
+  }
+
+  function processElement(el, legal) {
+    var tag = (el.tagName || '').toLowerCase();
+    if (tag === 'script' || tag === 'style' || tag === 'noscript') return;
+    if (el.hasAttribute && el.hasAttribute('alt')) {
+      var a = el.getAttribute('alt');
+      var av = exactAttr[a] || (logoAltRx.test(a) ? 'Dr. Ron Charach – Clinic logo' : applyText(a, legal));
+      if (av !== a) safeAttr(el, 'alt', av);
+    }
+    if (el.getAttribute && el.getAttribute('aria-label')) {
+      var ar = el.getAttribute('aria-label');
+      var arv = exactAttr[ar] || (ar.indexOf('כוכב') !== -1 ? '5 stars' : applyText(ar, legal));
+      if (arv !== ar) safeAttr(el, 'aria-label', arv);
+    }
+  }
+
+  function backToEnglish() {
+    try {
+      var as = document.querySelectorAll('a');
+      for (var i = 0; i < as.length; i++) {
+        var a = as[i];
+        var t = (a.textContent || '').trim();
+        var al = a.getAttribute('aria-label') || '';
+        if (/back\s+to\s+(website|site|home|the\s+site)/i.test(t) || /back\s+to\s+(website|site|home)/i.test(al)) {
+          safeAttr(a, 'href', '/en');
+        }
+      }
+    } catch (e) {}
+  }
+
+  function run() {
+    if (!isEnglish()) return;
+    var legal = isLegalPage();
+    var root = document.body || document.documentElement;
+    if (!root) return;
+
+    // text nodes
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) processTextNode(node, legal);
+
+    // elements with alt/aria
+    if (root.querySelectorAll) {
+      var els = root.querySelectorAll('[alt],[aria-label]');
+      for (var i = 0; i < els.length; i++) processElement(els[i], legal);
+    }
+
+    // stand-alone H1 capitalization (already handled via subs, but ensure exact)
+    if (root.querySelectorAll) {
+      var h1s = root.querySelectorAll('h1');
+      for (var j = 0; j < h1s.length; j++) {
+        var h = h1s[j];
+        var tt = h.textContent || '';
+        if (/^targeted ultrasound scan\s*$/i.test(tt.trim())) safeText(h, 'Targeted Ultrasound Scan');
+        else if (/^second[- ]trimester anatomy scan\s*$/i.test(tt.trim())) safeText(h, 'Second-Trimester Anatomy Scan');
+      }
+    }
+
+    if (legal) backToEnglish();
+  }
+
+  function init() {
+    if (!isEnglish()) return;
+    run();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  window.addEventListener('load', run);
+  [300, 1200, 3000].forEach(function (ms) {
+    setTimeout(run, ms);
+  });
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:a818dc09ea06 */
+
+/* ZAPPY_CUSTOM_JS_START:de273f5347af */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  'use strict';
+
+  // Exact-string replacements, applied only to text nodes on English pages.
+  var HOME_ONLY = [
+    ['heads the fetal neurology department', 'directs the Fetal Brain Clinic'],
+    ['we offer fetal anatomy scan,', 'we offer fetal anatomy scans,']
+  ];
+
+  var ALL_PAGES = [
+    // Order matters: more specific / longer first to avoid partial clobbering.
+    ['Dr. Ron Hare\'ch', 'Dr. Ron Charach'],
+    ['Dr. Harel', 'Dr. Charach'],
+    ['a early anatomy scan', 'an early anatomy scan'],
+    ['What is the early anatomy scans?', 'What is an early anatomy scan?'],
+    ['What is the early anatomy scan?', 'What is an early anatomy scan?']
+  ];
+
+  var ADDRESSES = [
+    ['Beit Mansour 1, Hanofer 2, Raanana, Israel', 'Beit Manzur 1, 2 HaNofer Street, Ra\u2019anana, Israel'],
+    ['Beit Mantzur 1, Hanofar 2, Ra\'anana, Israel', 'Beit Manzur 1, 2 HaNofer Street, Ra\u2019anana, Israel']
+  ];
+
+  function isHebrewPage() {
+    var html = document.documentElement;
+    var lang = (html.getAttribute('lang') || '').toLowerCase();
+    // Never touch Hebrew: this also guards the default (he) and any RTL state.
+    if (lang.indexOf('he') === 0) return true;
+    return false;
+  }
+
+  function isEnglishPage() {
+    var html = document.documentElement;
+    var lang = (html.getAttribute('lang') || '').toLowerCase();
+    return lang.indexOf('en') === 0;
+  }
+
+  function isHome() {
+    var p = (window.location.pathname || '/');
+    if (p === '/' || p === '') return true;
+    // English home served at /en or /en/ (default 'he' stays at /)
+    return /^\/en\/?$/.test(p);
+  }
+
+  function shouldSkip(el) {
+    if (!el || el.nodeType !== 3) return true; // text nodes only
+    var parent = el.parentNode;
+    if (!parent) return true;
+    var tag = (parent.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'script' || tag === 'style' ||
+        tag === 'textarea' || tag === 'select' || tag === 'option' ||
+        tag === 'noscript' || tag === 'template') {
+      return true;
+    }
+    return false;
+  }
+
+  function applyReplacement(text, pairs) {
+    for (var i = 0; i < pairs.length; i++) {
+      var from = pairs[i][0];
+      var to = pairs[i][1];
+      if (text.indexOf(from) !== -1) {
+        text = text.split(from).join(to);
+      }
+    }
+    return text;
+  }
+
+  function runPass() {
+    if (isHebrewPage()) return; // hard guard: never touch Hebrew pages
+    if (!isEnglishPage()) return;
+
+    var replacements = ALL_PAGES.slice().concat(ADDRESSES);
+    if (isHome()) {
+      replacements = replacements.concat(HOME_ONLY);
+    }
+
+    // Walk text nodes. Use a TreeWalker to visit every text node without
+    // disturbing non-text elements or event listeners.
+    var walker;
+    try {
+      walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    } catch (e) {
+      return;
+    }
+
+    var node;
+    while ((node = walker.nextNode())) {
+      if (shouldSkip(node)) continue;
+      var original = node.nodeValue;
+      if (!original) continue;
+      var updated = applyReplacement(original, replacements);
+      if (updated !== original) {
+        node.nodeValue = updated;
+      }
+    }
+  }
+
+  function schedule() {
+    try { runPass(); } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule);
+  } else {
+    schedule();
+  }
+
+  // Delayed rechecks — the i18n loader swaps content asynchronously after
+  // DOMContentLoaded, so re-run at a few intervals to catch late text.
+  var delays = [500, 1500, 4000];
+  for (var i = 0; i < delays.length; i++) {
+    (function (ms) { setTimeout(schedule, ms); })(delays[i]);
+  }
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:de273f5347af */
+
+/* ZAPPY_CUSTOM_JS_START:3ea7a56b8361 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(()=>{if(!/^\/en(\/|$)/.test(location.pathname))return;let dict={'חשד לדימום מוחי':'Suspected intracranial hemorrhage','חשד לזיהום עם מעורבות מוחית':'Suspected infection involving the fetal brain','הרחבת חדרי מוח':'Ventriculomegaly','דימומים במוח העובר':'Fetal intracranial hemorrhage','הפרעות התפתחות בגומה האחורית':'Posterior fossa anomalies','ציסטות מוחיות':'Brain cysts','הפרעות במבנה הקורפוס קלוזום':'Corpus callosum anomalies','[business_name]':'Life Inside','[business_email]':'dr.roncharach@gmail.com','[business_phone]':'055-3111246','[business_address]':'Beit Manzur 1, 2 HaNofer Street, Ra’anana, Israel','www.company.com':'drcharach.co.il','אימייל':'Email','טלפון':'Phone','Dr. Harel':'Dr. Charach',"Dr. Ron Hare'ch":'Dr. Ron Charach','Dr. Charachh':'Dr. Charach','a early anatomy scan':'an early anatomy scan','early anatomy scans?':'early anatomy scan?'};function go(){const h=document.querySelector('h1')?.innerText.trim();if(h&&/^\/en\/.+/.test(location.pathname)){let title=h+' | Dr. Ron Charach – Life Inside';if(location.pathname==='/en/about-dr-ron')title='About Dr. Ron Charach | Life Inside';if(document.title!==title)document.title=title}let w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,textarea,select,[contenteditable]'))continue;let s=n.data;for(let a in dict)if(s.includes(a))s=s.split(a).join(dict[a]);if(n.data!==s)n.data=s}document.querySelectorAll('a').forEach(a=>{if(a.textContent.includes('Back to website')&&a.getAttribute('href')==='/')a.setAttribute('href','/en')})} [50,600,2000,5000].forEach(t=>setTimeout(go,t))})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:3ea7a56b8361 */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
