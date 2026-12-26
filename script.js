@@ -733,6 +733,448 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:bfa05000d189 */
 
+/* ZAPPY_CUSTOM_JS_START:8fe0e0b4445e */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  if (window.__zappyMobileServiceMenuFixed) return;
+  window.__zappyMobileServiceMenuFixed = true;
+
+  function init() {
+    var isMobile = window.innerWidth <= 768;
+    var parent = document.querySelector('.nav-menu li:has(.sub-menu)');
+    if (!parent) return;
+    var link = parent.querySelector(':scope > a.has-submenu-link, :scope > .menu-group-title');
+    var submenu = parent.querySelector(':scope > .sub-menu');
+    if (!link || !submenu) return;
+
+    if (!isMobile) {
+      // Desktop: keep hover behavior, ensure pointer events enabled so hover works
+      link.style.pointerEvents = 'auto';
+      link.style.cursor = 'pointer';
+      return;
+    }
+
+    // Mobile: make the link tappable to toggle the submenu
+    link.style.pointerEvents = 'auto';
+    link.style.cursor = 'pointer';
+
+    if (link.__menuToggleBound) return;
+    link.__menuToggleBound = true;
+
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = submenu.classList.contains('mobile-expanded');
+      if (isOpen) {
+        submenu.classList.remove('mobile-expanded');
+        submenu.style.maxHeight = '0';
+      } else {
+        submenu.classList.add('mobile-expanded');
+        submenu.style.maxHeight = 'none';
+      }
+    });
+  }
+
+  init();
+  window.addEventListener('resize', init);
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:8fe0e0b4445e */
+
+/* ZAPPY_CUSTOM_JS_START:13277941f684 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  function init() {
+    var menu = document.getElementById('navMenu') || document.querySelector('.nav-menu');
+    if (!menu) return;
+
+    var parents = menu.querySelectorAll('li:has(.sub-menu)');
+    parents.forEach(function (li) {
+      var link = li.querySelector(':scope > a, :scope > .menu-group-title, :scope > a.has-submenu-link');
+      var sub = li.querySelector(':scope > .sub-menu');
+      if (!link || !sub) return;
+
+      // Make the parent link + submenu tappable
+      link.style.pointerEvents = 'auto';
+      link.style.cursor = 'pointer';
+
+      function toggle(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var expanded = sub.classList.contains('mobile-expanded');
+        // close all other open submenus
+        menu.querySelectorAll('.sub-menu.mobile-expanded').forEach(function (other) {
+          if (other !== sub) other.classList.remove('mobile-expanded');
+        });
+        if (expanded) {
+          sub.classList.remove('mobile-expanded');
+        } else {
+          sub.classList.add('mobile-expanded');
+          // force-visible via inline style (bypasses any CSS pointer-events/overflow issue)
+          sub.style.opacity = '1';
+          sub.style.visibility = 'visible';
+          sub.style.maxHeight = 'none';
+          sub.style.pointerEvents = 'auto';
+        }
+      }
+
+      link.addEventListener('click', toggle);
+
+      // Also make the whole li tappable area work, but avoid double-firing from real links inside
+      sub.querySelectorAll('a').forEach(function (childLink) {
+        childLink.style.pointerEvents = 'auto';
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  // re-run when mobile menu becomes visible
+  window.addEventListener('resize', function () {
+    if (window.innerWidth <= 768) init();
+  });
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:13277941f684 */
+
+/* ZAPPY_CUSTOM_JS_START:778acf310ec6 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  // Ensure mobile submenu toggle works for the "שירותי המרפאה" menu.
+  function initMobileSubmenus() {
+    if (window.innerWidth > 768) {
+      // desktop: rely on CSS hover
+      document.querySelectorAll('.mobile-submenu-toggle').forEach(function (b) { b.remove(); });
+      return;
+    }
+
+    document.querySelectorAll('.nav-menu > li:has(.sub-menu), #navMenu > li:has(.sub-menu), nav li:has(.sub-menu)').forEach(function (li) {
+      var submenu = li.querySelector('.sub-menu');
+      var link = li.querySelector(':scope > a') || li.querySelector(':scope > .menu-group-title');
+      if (!submenu || !link) return;
+
+      // Ensure the parent link has a pointer cursor and toggles on tap
+      link.style.cursor = 'pointer';
+      link.style.pointerEvents = 'auto';
+      if (!link.getAttribute('href') || link.getAttribute('href') === '#') {
+        link.setAttribute('href', '#');
+      }
+
+      // Create toggle button if missing
+      var btn = li.querySelector('.mobile-submenu-toggle');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.className = 'mobile-submenu-toggle';
+        btn.setAttribute('aria-label', 'Toggle submenu');
+        btn.setAttribute('type', 'button');
+        link.insertAdjacentElement('afterend', btn);
+      }
+
+      function toggle(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = submenu.classList.contains('mobile-expanded');
+
+        // close others
+        document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function (m) {
+          if (m !== submenu) m.classList.remove('mobile-expanded');
+        });
+        document.querySelectorAll('.mobile-submenu-toggle.expanded').forEach(function (t) {
+          if (t !== btn) t.classList.remove('expanded');
+        });
+
+        submenu.classList.toggle('mobile-expanded', !isOpen);
+        btn.classList.toggle('expanded', !isOpen);
+      }
+
+      // Remove previous listeners by cloning
+      var newBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(newBtn, btn);
+      btn = newBtn;
+      newBtn.addEventListener('click', toggle);
+
+      // Also toggle when tapping the parent link text
+      if (link.getAttribute('href') === '#') {
+        var newLink = link.cloneNode(true);
+        link.parentNode.replaceChild(newLink, link);
+        link = newLink;
+        link.addEventListener('click', toggle);
+      }
+    });
+  }
+
+  function schedule() {
+    initMobileSubmenus();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule);
+  } else {
+    schedule();
+  }
+  window.addEventListener('resize', schedule);
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:778acf310ec6 */
+
+/* ZAPPY_CUSTOM_JS_START:df720c1d98ce */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  function initMobileServicesMenu() {
+    if (window.innerWidth > 768) return;
+
+    if (!document.getElementById('zappy-mobile-submenu-css')) {
+      var style = document.createElement('style');
+      style.id = 'zappy-mobile-submenu-css';
+      style.textContent =
+        '@media (max-width: 768px) {' +
+        '.nav-menu li.has-submenu, .nav-menu li:has(.sub-menu) {' +
+        '  display: block !important; width: 100%;' +
+        '}' +
+        '.nav-menu .sub-menu {' +
+        '  display: none !important;' +
+        '  position: static !important;' +
+        '  opacity: 1 !important;' +
+        '  visibility: visible !important;' +
+        '  transform: none !important;' +
+        '  background: transparent !important;' +
+        '  box-shadow: none !important;' +
+        '  min-width: 0 !important;' +
+        '  width: 100% !important;' +
+        '  padding: 0 0 0 16px !important;' +
+        '  margin: 0 !important;' +
+        '}' +
+        '.nav-menu .sub-menu.mobile-expanded {' +
+        '  display: block !important;' +
+        '}' +
+        '.nav-menu .sub-menu li {' +
+        '  display: block !important;' +
+        '}' +
+        '.nav-menu .sub-menu a {' +
+        '  display: block !important;' +
+        '  padding: 10px 0 !important;' +
+        '  font-size: 14px !important;' +
+        '  white-space: normal !important;' +
+        '  color: inherit !important;' +
+        '}' +
+        '.nav-menu .has-submenu-link {' +
+        '  position: relative !important;' +
+        '  display: block !important;' +
+        '  width: 100% !important;' +
+        '  cursor: pointer !important;' +
+        '}' +
+        '.nav-menu .has-submenu-link::after {' +
+        "  content: '\\25BC' !important;" +
+        '  font-size: 10px !important;' +
+        '  margin-inline-start: 8px !important;' +
+        '  display: inline-block !important;' +
+        '  transition: transform 0.3s ease !important;' +
+        '}' +
+        '.nav-menu .has-submenu-link.open::after {' +
+        '  transform: rotate(180deg) !important;' +
+        '}' +
+        // CRITICAL: re-enable pointer events on the tappable link + its submenu
+        // (the platform rule "#navMenu:not(.active) *" sets pointer-events:none)
+        '.nav-menu .has-submenu-link {' +
+        '  pointer-events: auto !important;' +
+        '}' +
+        '.nav-menu li:has(.sub-menu) > a, .nav-menu li .sub-menu a {' +
+        '  pointer-events: auto !important;' +
+        '}' +
+        '}';
+      document.head.appendChild(style);
+    }
+
+    var menuLinks = document.querySelectorAll('.nav-menu .has-submenu-link, .nav-menu li:has(.sub-menu) > a');
+    if (!menuLinks.length) {
+      // Fallback: if the link isn't a .has-submenu-link, find the parent li
+      menuLinks = document.querySelectorAll('.nav-menu li');
+    }
+
+    menuLinks.forEach(function (link) {
+      // skip plain page links without a submenu
+      var li = link.closest('li');
+      if (!li || !li.querySelector('.sub-menu')) return;
+      if (link.dataset.zappySubmenuBound) return;
+      link.dataset.zappySubmenuBound = '1';
+
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var submenu = li.querySelector('.sub-menu');
+        if (!submenu) return;
+
+        var isOpen = submenu.classList.contains('mobile-expanded');
+
+        document.querySelectorAll('.nav-menu .sub-menu.mobile-expanded').forEach(function (other) {
+          if (other !== submenu) {
+            other.classList.remove('mobile-expanded');
+            var oLi = other.closest('li');
+            var oLink = oLi ? oLi.querySelector('.has-submenu-link, a') : null;
+            if (oLink) oLink.classList.remove('open');
+          }
+        });
+
+        if (isOpen) {
+          submenu.classList.remove('mobile-expanded');
+          link.classList.remove('open');
+        } else {
+          submenu.classList.add('mobile-expanded');
+          link.classList.add('open');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileServicesMenu);
+  } else {
+    initMobileServicesMenu();
+  }
+  window.addEventListener('resize', initMobileServicesMenu);
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:df720c1d98ce */
+
+/* ZAPPY_CUSTOM_JS_START:7eea575ef010 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  function setupMobileNav() {
+    if (window.innerWidth > 768) return;
+
+    var menu = document.getElementById('navMenu') || document.querySelector('.nav-menu');
+
+    /* 1) Make sure the hamburger button opens the menu (adds .active + shows it) */
+    var toggle = document.getElementById('mobileToggle') || document.querySelector('.mobile-toggle');
+    if (toggle && menu) {
+      if (!toggle.dataset.zappyHamburgerBound) {
+        toggle.dataset.zappyHamburgerBound = '1';
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var open = menu.classList.toggle('active');
+          if (open) {
+            menu.style.setProperty('display', 'block', 'important');
+            menu.style.setProperty('opacity', '1', 'important');
+            menu.style.setProperty('visibility', 'visible', 'important');
+            menu.style.setProperty('pointer-events', 'auto', 'important');
+          } else {
+            menu.style.setProperty('display', 'none', 'important');
+            menu.style.setProperty('opacity', '0', 'important');
+            menu.style.setProperty('visibility', 'hidden', 'important');
+            menu.style.setProperty('pointer-events', 'none', 'important');
+          }
+        });
+      }
+    }
+
+    if (!menu) return;
+
+    /* 2) Inject styles to show submenu when opened */
+    if (!document.getElementById('zappy-mobile-submenu-css')) {
+      var s = document.createElement('style');
+      s.id = 'zappy-mobile-submenu-css';
+      s.textContent =
+        '@media (max-width: 768px) {' +
+        '#navMenu .sub-menu { display:none !important; position:static !important; opacity:1 !important; visibility:visible !important; transform:none !important; width:100% !important; background:transparent !important; box-shadow:none !important; margin:0 !important; padding:0 0 0 18px !important; }' +
+        '#navMenu .sub-menu.mobile-expanded { display:block !important; }' +
+        '#navMenu .sub-menu a { display:block !important; padding:10px 0 !important; pointer-events:auto !important; }' +
+        '#navMenu .has-submenu-link { cursor:pointer !important; pointer-events:auto !important; }' +
+        '}';
+      document.head.appendChild(s);
+    }
+
+    /* 3) Bind tap-to-toggle on the "שירותי המרפאה" link */
+    menu.querySelectorAll('li').forEach(function (li) {
+      var sub = li.querySelector('.sub-menu');
+      if (!sub) return;
+      var link = li.querySelector('a:not(.sub-menu a)');
+      if (!link) return;
+      if (link.dataset.zappySubBound) return;
+      link.dataset.zappySubBound = '1';
+
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = sub.classList.contains('mobile-expanded');
+        menu.querySelectorAll('.sub-menu.mobile-expanded').forEach(function (o) {
+          if (o !== sub) o.classList.remove('mobile-expanded');
+        });
+        if (isOpen) sub.classList.remove('mobile-expanded');
+        else sub.classList.add('mobile-expanded');
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupMobileNav);
+  } else {
+    setupMobileNav();
+  }
+  window.addEventListener('resize', setupMobileNav);
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:7eea575ef010 */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
