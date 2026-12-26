@@ -411,6 +411,7 @@
   "home_quote_98": "רציתי לשתף בחוויה מצוינת ומרגיעה במיוחד. הגענו לבדיקה עם לא מעט חששות, ויצאנו בתחושת ביטחון ורוגע. ד״ר רון חר״ך רופא מקצועי מאוד, יסודי ומדויק, מקדיש זמן אמיתי לבדיקה ומדקדק בכל פרט. מעבר למקצועיות המרשימה, הוא מסביר בסבלנות רבה, עונה על כל שאלה בנחת ובגובה העיניים, ונותן תחושה שרואים אותך באמת.הרגשנו אכפתיות, רגישות והתחשבות לאורך כל הבדיקות שבוצעו על ידו וזה לא מובן מאליו. ממליצה בחום לכל מי שמחפשת רופא יסודי, אנושי ומרגיע בתקופה כל כך משמעותית.תודה רבה על ליווי מקצועי ואנושי כאחד .‎",
   "home_quote_99": "עשיתי סקירה ראשונה אצל ד״ר רון חר״ך אחרי שקיבלתי המלצות חמות מחברות. הוא היה סופר מקצועי, ידע את העבודה שלו בצורה מעוררת השראה, הסביר לאורך הדרך וגרם לי להרגיש מאוד בנוח ושאני בידיים טובות . ממליצה מאוד למי שרוצה לקבל שקט נפשי לגבי ההיריון שלה וללכת לד\"ר רון.",
   "new_label_303": "<input type=\"checkbox\" name=\"privacy_consent\" class=\"privacy-consent-checkbox\" required />\n            <span><span>קראתי ואני מסכים/ה ל</span><a href=\"/terms\" target=\"_blank\">תנאי השימוש</a> <span>ול</span><a href=\"/privacy\" target=\"_blank\">מדיניות הפרטיות</a></span>",
+  "new_label_316": "<input type=\"checkbox\" name=\"privacy_consent\" class=\"privacy-consent-checkbox\" required />\n            <span><span><span>\n            קראתי ואני מסכים/ה ל</span></span><a href=\"/terms\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">תנאי השימוש</a> <span><span> ול</span></span><a href=\"/privacy\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">מדיניות הפרטיות</a></span>",
   "new_title_350": "ד\"ר רון חר\"ך | סקירת מערכות פרטית ברעננה – Life Inside",
   "privacy_h3_10": "ניווט מהיר",
   "privacy_h3_11": "יצירת קשר",
@@ -1370,7 +1371,5 @@
   "third_trimester_ultrasound_aria_label_72": "ווטסאפ",
   "third_trimester_ultrasound_aria_label_73": "ווטסאפ",
   "new_text_379_0": "<span><span><span><span><span><span><span>לעוד מידע אודות ד\"ר חר\"ך</span></span>  </span></span> </span></span></span> <a href=\"/about-dr-ron\" style=\"color: rgb(201, 123, 99); text-decoration: underline; cursor: pointer;\">",
-  "home_text_110_1": ": בדיקה ממוקדת לאיתור ממצא ספציפי או מעקב אחר חשד שעלה בסקירה קודמת&nbsp; כגון מוח, לב, כליות מערכת העיכול או גפיים",
-  "new_text_316_0": "<input type=\"checkbox\" name=\"privacy_consent\" class=\"privacy-consent-checkbox\" required />\n            <span><span><span>\n            קראתי ואני מסכים/ה ל</span></span><a href=\"/terms\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">",
-  "new_text_316_1": "</a> <span><span> ול</span></span><a href=\"/privacy\" target=\"_blank\" style=\"color: rgb(61, 43, 36) !important;\">"
+  "home_text_110_1": ": בדיקה ממוקדת לאיתור ממצא ספציפי או מעקב אחר חשד שעלה בסקירה קודמת&nbsp; כגון מוח, לב, כליות מערכת העיכול או גפיים"
 }
