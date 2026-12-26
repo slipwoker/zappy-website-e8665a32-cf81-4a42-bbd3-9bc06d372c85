@@ -1175,6 +1175,224 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:7eea575ef010 */
 
+/* ZAPPY_CUSTOM_JS_START:44d1114ac8e2 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  // Mobile accesible submenu toggle for "שירותי המרפאה" (and any li > a.has-submenu-link + ul.sub-menu)
+  function initServiceToggle() {
+    // Only act on mobile
+    if (window.innerWidth > 768) {
+      document.querySelectorAll('.has-submenu-link').forEach(function (a) {
+        a.removeAttribute('role');
+        a.removeAttribute('tabindex');
+        a.removeAttribute('aria-expanded');
+        a.removeAttribute('aria-controls');
+      });
+      return;
+    }
+
+    var parent = document.querySelector('#navMenu > li');
+    if (!parent) return;
+
+    var items = document.querySelectorAll('#navMenu > li');
+    items.forEach(function (li) {
+      var link = li.querySelector(':scope > a.has-submenu-link');
+      if (!link) return;
+      var submenu = li.querySelector(':scope > ul.sub-menu');
+      if (!submenu) return;
+
+      // Give the submenu a stable id
+      if (!submenu.id) {
+        submenu.id = 'services-submenu-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      // Convert the anchor into an accessible button-like toggle
+      link.setAttribute('role', 'button');
+      link.setAttribute('tabindex', '0');
+      link.setAttribute('aria-haspopup', 'true');
+      link.setAttribute('aria-expanded', 'false');
+      link.setAttribute('aria-controls', submenu.id);
+      link.removeAttribute('href'); // ensure no navigation
+
+      // Add a small chevron arrow (only if not already present)
+      if (!link.querySelector('.svc-arrow')) {
+        var arrow = document.createElement('span');
+        arrow.className = 'svc-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        link.appendChild(arrow);
+      }
+
+      function toggle() {
+        var expanded = link.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+          link.setAttribute('aria-expanded', 'false');
+          submenu.classList.remove('mobile-expanded');
+          var arr = link.querySelector('.svc-arrow');
+          if (arr) arr.style.transform = '';
+        } else {
+          link.setAttribute('aria-expanded', 'true');
+          submenu.classList.add('mobile-expanded');
+          var arr2 = link.querySelector('.svc-arrow');
+          if (arr2) arr2.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      // Handle click/tap
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle();
+      });
+
+      // Handle keyboard (Enter/Space)
+      link.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
+  function run() {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initServiceToggle);
+    } else {
+      initServiceToggle();
+    }
+  }
+  run();
+
+  // Re-init on resize (debounced)
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(initServiceToggle, 200);
+  });
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:44d1114ac8e2 */
+
+/* ZAPPY_CUSTOM_JS_START:aebbbfa0760c */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function () {
+  // English-only spelling fix for the doctor's surname. Runs ONLY when
+  // html[lang] starts with "en" (i.e. /en path or lang=en preview), after the
+  // i18n loader injects the English strings. Never touches Hebrew, emails,
+  // links, form values, or layout.
+
+  // Explicit list of plausible misspellings of "Charach". Whole-word match.
+  var VARIANTS = /\b(harchak|charchak|harhak|charak|harakh|charchakh|charakh|harack|harach|harek|harekh|charech|charekh|charakh|harkh?|harcham|har[’']ech|har[’']el)\b/gi;
+
+  function fixString(s) {
+    if (typeof s !== 'string' || !s) return s;
+    if (s.indexOf('@') !== -1 || /^https?:\/\//i.test(s)) return s; // email/URL untouched
+    return s.replace(VARIANTS, 'Charach');
+  }
+
+  function isEnglish() {
+    try {
+      var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+      return lang === 'en' || lang.indexOf('en') === 0;
+    } catch (e) { return false; }
+  }
+
+  function processTextNode(node) {
+    if (node.nodeType !== 3) return;
+    var p = node.parentElement;
+    if (!p) return;
+    var tag = p.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' ||
+        tag === 'INPUT' || tag === 'SELECT' || tag === 'OPTION') return;
+    if (p.isContentEditable) return;
+    var fixed = fixString(node.nodeValue);
+    if (fixed !== node.nodeValue) node.nodeValue = fixed;
+  }
+
+  function processElement(el) {
+    var attrs = ['alt', 'title', 'aria-label', 'aria-description', 'placeholder'];
+    for (var i = 0; i < attrs.length; i++) {
+      var a = attrs[i];
+      var v = el.getAttribute(a);
+      if (!v) continue;
+      var f = fixString(v);
+      if (f !== v) el.setAttribute(a, f);
+    }
+    if (el.tagName === 'META') {
+      var c = el.getAttribute('content');
+      if (c) { var fc = fixString(c); if (fc !== c) el.setAttribute('content', fc); }
+    }
+  }
+
+  function walk(root) {
+    if (!isEnglish() || !root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) processTextNode(n);
+    var els = root.querySelectorAll
+      ? root.querySelectorAll('[alt],[title],[aria-label],[aria-description],[placeholder],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"]')
+      : [];
+    for (var i = 0; i < els.length; i++) processElement(els[i]);
+  }
+
+  function fixTitle() {
+    if (!isEnglish()) return;
+    var t = document.title;
+    var f = fixString(t);
+    if (f !== t) document.title = f;
+  }
+
+  function run() {
+    if (!isEnglish()) return;
+    walk(document.body);
+    walk(document.head);
+    fixTitle();
+  }
+
+  [0, 400, 1000, 2200].forEach(function (d) { setTimeout(run, d); });
+
+  var observer = new MutationObserver(function () { run(); });
+  function observe() {
+    if (!document.body) return;
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+  }
+  if (document.body) observe();
+  else document.addEventListener('DOMContentLoaded', observe);
+
+  try {
+    if (window.zappyI18n && typeof window.zappyI18n.onLanguageChange === 'function') {
+      window.zappyI18n.onLanguageChange(function () { run(); });
+    }
+  } catch (e) {}
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:aebbbfa0760c */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
