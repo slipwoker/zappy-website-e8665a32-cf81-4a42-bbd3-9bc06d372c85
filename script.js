@@ -2101,6 +2101,23 @@ window.onload = function() {
 })();
 /* ZAPPY_CUSTOM_JS_END:3ea7a56b8361 */
 
+/* ZAPPY_CUSTOM_JS_START:13cb267f9e3e */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(()=>{if(!/^\/en(\/|$)/.test(location.pathname))return;let map={'the review is':'the scan is','There is a possibility of eligibility for a financial reimbursement within the pregnancy basket of the supplementary insurance of your health fund, depending on the type of examination and the remaining eligibility.':'Your health fund’s supplemental pregnancy benefits may cover part of the cost, depending on the scan and your remaining benefits.','A physician of grace, in every sense of the word.':'A truly gifted doctor in every sense of the word.','answers every question calmly and at eye level':'answers every question calmly and in plain language','received treatment at eye level':'were treated as equals','The first thing you meet is the lovely Iris who explains everything with a bright face.':'The first person you meet is the lovely Iris, who explains everything with a smile.'};let avatarMap={'ח':'C','ט':'T','ש':'S','ת':'T'};function go(){if(document.title!==undefined){}let w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode()){let p=n.parentElement;if(p.closest('script,style,textarea,select,[contenteditable]'))continue;let s=n.data;if(!s)continue;for(let a in map){while(s.includes(a))s=s.split(a).join(map[a])}if(s!==n.data)n.data=s}document.querySelectorAll('a,button,[role="button"]').forEach(el=>{if(el.getAttribute('aria-label')==='ניגודיות הפוכה')el.setAttribute('aria-label','Reverse contrast')})document.querySelectorAll('div').forEach(el=>{let t=(el.textContent||'').replace(/\s+/g,'');if(/^[ח-ת]$/.test(t)){if(el.children.length===0){let r=avatarMap[t];if(r&&el.textContent===t)el.textContent=r}}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{[0.5,1.5,4].forEach(t=>setTimeout(go,t*1000))});else{[0.5,1.5,4].forEach(t=>setTimeout(go,t*1000));go()}})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:13cb267f9e3e */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
